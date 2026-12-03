@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Dynalite Consulting">
+  <rect width="32" height="32" rx="6" fill="#1c3f48"/>
+  <path fill="#7a4e2a" d="M7 26V14.2a9 9 0 0 1 18 0V26H7z"/>
+  <path fill="#f4efe8" d="M12 26V15.4a4 4 0 0 1 8 0V26H12z"/>
+</svg>

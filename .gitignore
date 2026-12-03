@@ -1,0 +1,16 @@
+node_modules
+dist
+.vercel
+.output
+
+.vinxi
+.tanstack
+.nitro
+.vercel
+.env
+.env.*
+*.log
+artifacts
+screenshots
+.grok
+.DS_Store
