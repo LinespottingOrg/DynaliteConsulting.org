@@ -1,0 +1,16 @@
+# Dynalite Consulting
+
+> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by LineSpotting AB. Services: system design, programming and scene design, DALI and DMX commissioning, integration with blinds, HVAC, AV and security, upgrades and job recovery, and remote or on-site support. Not an official Signify partner; Dynalite is a trademark of Signify.
+
+Contact: info@linespotting.com
+
+## Pages
+- [Home](https://dynalite.linespotting.com/): Overview of the consultancy and how a project runs.
+- [Services](https://dynalite.linespotting.com/services/): Six Dynalite services with details.
+- [About](https://dynalite.linespotting.com/about/): Who runs the consultancy and how we work.
+- [FAQ](https://dynalite.linespotting.com/faq/): Direct answers about Dynalite, DALI, scenes, commissioning and job files.
+- [Contact](https://dynalite.linespotting.com/contact/): How to start a project.
+
+## Optional
+- [Full text for LLMs](https://dynalite.linespotting.com/llms-full.txt): Services and FAQ as plain Markdown.
+- [Sitemap](https://dynalite.linespotting.com/sitemap.xml)
