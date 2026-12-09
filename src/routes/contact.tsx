@@ -28,7 +28,7 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact — Dynalite Consulting" },
       {
         name: "description",
-        content: "Contact David Radszuweit about a Dynalite programme for a private house.",
+        content: "Write first. The direct number is sent back by email after the note is read.",
       },
     ],
   }),
@@ -40,7 +40,6 @@ function Contact() {
   const navigate = useNavigate({ from: "/contact" });
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState<(typeof subjects)[number]["id"]>("new");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
@@ -69,7 +68,6 @@ function Contact() {
     const entry = {
       name: name.trim(),
       email: email.trim(),
-      phone: phone.trim(),
       subject: subjectLabel,
       house: houseLabel ?? "Not one of the studies",
       message: message.trim(),
@@ -89,7 +87,6 @@ function Contact() {
       "",
       `Name: ${entry.name}`,
       `Email: ${entry.email}`,
-      entry.phone ? `Phone: ${entry.phone}` : "",
       `Subject: ${entry.subject}`,
       `House: ${entry.house}`,
     ]
@@ -109,11 +106,14 @@ function Contact() {
           <p className="kicker">Contact</p>
           <h1>The note is ready</h1>
           <p>
-            Your email app should be open with the message to davidrad@gmail.com. If it did not open, use the
-            address directly and mention {subjectLabel.toLowerCase()}
+            Your email app should be open with the message to davidrad@gmail.com. If it did not open, use that
+            address and mention {subjectLabel.toLowerCase()}
             {houseLabel ? ` and a house like ${houseLabel}` : ""}.
           </p>
-          <p>A copy of the last notes stays in this browser only. Nothing is stored on a server.</p>
+          <p>
+            The direct number is not on this site. After the note is read, it is sent back to the email you
+            gave. The phone line is under a high load, so the reply is the filter.
+          </p>
           <button type="button" className="button" onClick={() => setSent(false)}>
             Write another
           </button>
@@ -126,10 +126,10 @@ function Contact() {
     <SiteFrame>
       <section className="page">
         <p className="kicker">Contact</p>
-        <h1>Write about the house</h1>
+        <h1>Write first</h1>
         <p>
-          Name, email, and what the villa needs. The form checks the fields, then opens a mail draft. It does
-          not keep a copy on a server.
+          Name, email, and what the villa needs. The direct number is not listed. After the note is read, it
+          is sent back by email. The phone line is under a high load, so that reply is the filter.
         </p>
         <form className="form" onSubmit={onSubmit} noValidate>
           <label htmlFor="name">Name</label>
@@ -156,17 +156,6 @@ function Contact() {
             onChange={(event) => setEmail(event.target.value)}
           />
           {errors.email ? <p className="form-error">{errors.email}</p> : null}
-
-          <label htmlFor="phone">Phone, if you want a call</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-          />
 
           <label htmlFor="subject">Subject</label>
           <select
@@ -220,7 +209,7 @@ function Contact() {
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
             />
-            <span>Send this with my email app to davidrad@gmail.com.</span>
+            <span>Send this by email. The direct number comes back the same way, if the note is taken up.</span>
           </label>
           {errors.consent ? <p className="form-error">{errors.consent}</p> : null}
 
@@ -230,6 +219,7 @@ function Contact() {
           Or write directly: <a href="mailto:davidrad@gmail.com">davidrad@gmail.com</a>
           {" · "}
           <a href="https://www.linkedin.com/in/catalyser/">LinkedIn</a>
+          . No telephone number is published.
         </p>
       </section>
     </SiteFrame>

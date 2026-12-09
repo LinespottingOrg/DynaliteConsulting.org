@@ -22,6 +22,7 @@ function Privacy() {
         <p>
           The contact form checks what you typed and then opens a draft in your own email app, addressed to
           davidrad@gmail.com. This site does not run a mailbox and does not store the message on a server.
+          No telephone number is published. If a reply includes the direct number, that is only in the email.
         </p>
         <p>
           A short copy of recent notes, and the ticks on the setup list, can remain in this browser’s local

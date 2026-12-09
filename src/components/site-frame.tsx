@@ -64,6 +64,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           <a href="https://www.linkedin.com/in/catalyser/">LinkedIn</a>
           {" · "}
           <a href="mailto:davidrad@gmail.com">davidrad@gmail.com</a>
+          . The direct number is sent by email after you write. It is not listed here.
         </p>
       </footer>
     </>

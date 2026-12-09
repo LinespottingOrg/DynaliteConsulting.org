@@ -32,7 +32,8 @@ function About() {
         </p>
         <p>
           He works from Sweden and travels to the house. The public record of the wider practice is on
-          LinkedIn. Write there, or to the studio address, when a job file needs a person.
+          LinkedIn. Write by email when a job file needs a person. The direct number is not published. It is
+          sent back by email after the note is read, because the phone line is under a high load.
         </p>
         <dl className="facts">
           <div>
