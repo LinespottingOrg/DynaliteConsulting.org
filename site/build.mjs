@@ -1,7 +1,7 @@
 // Static site generator. No dependencies. Usage: node build.mjs  -> writes ./public
 import { mkdirSync, writeFileSync, copyFileSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { SITE, SERVICES, FAQS } from "./src/content.mjs";
+import { SITE, SERVICES, FAQS, TERMS, SERVICE_FAQ } from "./src/content.mjs";
 
 const OUT = new URL("./public/", import.meta.url).pathname;
 const ASSETS = new URL("./assets/", import.meta.url).pathname;
@@ -69,6 +69,7 @@ details .ans{padding:0 1.2rem 1.1rem;max-width:46rem}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:700;color:var(--blue2);font-size:.9rem}
 .notice{font-size:.92rem;color:var(--muted);border-left:4px solid var(--line);padding:.4rem 0 .4rem 1rem;max-width:46rem}
 .mail{font-size:1.4rem;font-weight:650;word-break:break-all}
+.qa{margin:0 0 1.6rem;max-width:46rem}.qa h2{font-size:1.25rem}.qa p{margin:.4rem 0 0}
 footer.site{background:var(--navy);color:#c3d5f7;padding:2.2rem 0;font-size:.95rem}
 footer.site a{color:#e3edff}footer.site p{margin:.3rem 0;max-width:50rem}
 footer.site .cols{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
@@ -94,13 +95,25 @@ const NAV = [
   ["/services/", "Services"],
   ["/about/", "About"],
   ["/faq/", "FAQ"],
+  ["/glossary/", "Glossary"],
   ["/contact/", "Contact"],
 ];
+
+const faqById = Object.fromEntries(FAQS.map((f) => [f.id, f]));
+const mdHref = (path) => (path === "/" ? "/index.md" : path.replace(/\/$/, "") + ".md");
+
+function qaBlock(ids) {
+  return ids
+    .map((id) => faqById[id])
+    .filter(Boolean)
+    .map((f) => `<article class="qa" id="${f.id}"><h2>${esc(f.q)}</h2><p>${esc(f.a)}</p></article>`)
+    .join("");
+}
 
 function page({ path, title, desc, h1, lead, crumbs, jsonld = [], body, hero, ogType = "website", noindex = false }) {
   const url = abs(path);
   const graph = jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n");
-  const nav = NAV.map(([p, l]) => `<li><a href="${p}"${p === path ? ' aria-current="page"' : ""}>${l}</a></li>`).join("");
+  const nav = NAV.map(([p, l]) => `<li><a href="${p}"${p === path || (p !== "/" && path.startsWith(p)) ? ' aria-current="page"' : ""}>${l}</a></li>`).join("");
   const head = hero
     ? ""
     : `<div class="page-head"><div class="wrap">${
@@ -115,9 +128,7 @@ function page({ path, title, desc, h1, lead, crumbs, jsonld = [], body, hero, og
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${url}">
-<link rel="alternate" hreflang="x-default" href="${url}">
+${noindex ? "" : `<link rel="canonical" href="${url}">`}
 <meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large,max-snippet:-1"}">
 <meta name="theme-color" content="#0a1f3d">
 <meta name="author" content="${SITE.person}">
@@ -142,7 +153,8 @@ function page({ path, title, desc, h1, lead, crumbs, jsonld = [], body, hero, og
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+<link rel="describedby" href="${abs("/llms.txt")}">
+${noindex ? "" : `<link rel="alternate" type="text/markdown" href="${abs(mdHref(path))}" title="Markdown version">`}
 <style>${CSS}</style>
 ${graph}
 </head>
@@ -153,32 +165,20 @@ ${graph}
 ${hero || ""}${head}
 ${body}
 </main>
-<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a></p><p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>&copy; 2026 ${SITE.legalName}</p></div></footer>
+<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a></p><p><a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
 ${
   path === "/contact/" || path === "/404.html"
     ? ""
     : `<div class="popup-back" id="contact-popup" hidden>
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
 <button class="popup-x" type="button" data-close>Close</button>
-<p class="eyebrow">World-leading consulting</p>
+<p class="eyebrow">Independent consultancy</p>
 <h2 id="popup-title">Contact us now</h2>
-<p>Dynalite programming for luxury villas, hotels and larger buildings. Fifteen years of software, applied to houses that have to feel finished after dark.</p>
+<p>Dynalite programming for villas, hotels and larger buildings. The job is finished when the building behaves the same way after dark as it does on the drawing.</p>
 <p class="notice">Write first. The direct number is sent back by email. The phone line is under a high load.</p>
 <div class="popup-actions"><a class="btn solid" href="/contact/">Contact us now</a><button class="btn alt" type="button" data-close style="color:var(--navy);border-color:var(--line)">Not now</button></div>
 </div></div>
-<script>
-(function(){
-  var key="dynalite-contact-popup";
-  var box=document.getElementById("contact-popup");
-  if(!box) return;
-  try{ if(sessionStorage.getItem(key)==="1") return; }catch(e){}
-  function shut(){ try{sessionStorage.setItem(key,"1");}catch(e){} box.hidden=true; document.body.style.overflow=""; }
-  box.addEventListener("click",function(ev){ if(ev.target===box) shut(); });
-  box.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",shut); });
-  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!box.hidden) shut(); });
-  setTimeout(function(){ box.hidden=false; document.body.style.overflow="hidden"; var x=box.querySelector("[data-close]"); if(x) x.focus(); }, 800);
-})();
-</script>`
+<script src="/popup.js" defer></script>`
 }
 </body>
 </html>
@@ -191,84 +191,141 @@ const crumbLd = (items) => ({
   itemListElement: items.map(([p, n], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(p) })),
 });
 
+const PERSON_ID = abs("/about/#david");
+const personLd = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: SITE.person,
+  jobTitle: "Dynalite consultant",
+  url: abs("/about/"),
+  worksFor: { "@id": ORG_ID },
+  sameAs: [SITE.linkedin],
+  knowsAbout: ["Signify Dynalite", "DALI", "DyNet", "System Builder"],
+};
 const orgLd = {
-  "@type": ["ProfessionalService", "Organization"],
+  "@type": "Organization",
   "@id": ORG_ID,
   name: SITE.name,
   legalName: SITE.legalName,
   url: abs("/"),
-  logo: abs("/icon-512.png"),
+  logo: { "@type": "ImageObject", url: abs("/icon-512.png"), contentUrl: abs("/icon-512.png"), width: 512, height: 512 },
   image: abs("/og-image.png"),
   description:
     "Independent consultancy for Signify Dynalite lighting control: system design, programming, commissioning, integration, upgrades and support.",
   email: SITE.email,
   address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressCountry: SITE.country },
-  areaServed: [{ "@type": "Place", name: "Sweden" }, { "@type": "Place", name: "Europe" }],
-  knowsAbout: ["Signify Dynalite", "Lighting control", "DALI", "DMX", "DyNet", "System Builder", "Lighting commissioning", "Building automation integration"],
-  founder: { "@type": "Person", name: SITE.person, sameAs: [SITE.linkedin] },
-  sameAs: [SITE.linkedin],
-  contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: SITE.email, availableLanguage: ["English", "Swedish"] },
+  areaServed: [
+    { "@type": "City", name: "Stockholm" },
+    { "@type": "Country", name: "Sweden" },
+    { "@type": "Place", name: "Europe" },
+  ],
+  knowsAbout: ["Signify Dynalite", "Philips Dynalite", "Lighting control", "DALI", "DMX", "DyNet", "System Builder", "Lighting commissioning"],
+  founder: { "@id": PERSON_ID },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: SITE.email,
+    availableLanguage: ["English", "Swedish"],
+    areaServed: "SE",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Dynalite consulting services",
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@id": abs(`/services/${s.slug}/#service`) },
+    })),
+  },
 };
 const siteLd = { "@type": "WebSite", "@id": SITE_ID, url: abs("/"), name: SITE.name, inLanguage: "en", publisher: { "@id": ORG_ID } };
+const webPageLd = (path, name, mainId) => ({
+  "@type": "WebPage",
+  "@id": abs(path + "#webpage"),
+  url: abs(path),
+  name,
+  isPartOf: { "@id": SITE_ID },
+  about: { "@id": ORG_ID },
+  inLanguage: "en",
+  dateModified: SITE.lastmod,
+  ...(mainId ? { mainEntity: { "@id": mainId } } : {}),
+});
 
 const pages = [];
 const add = (p) => pages.push(p);
 
 // ---------- Home
-const homeFaq = FAQS.slice(0, 3);
+const homeFaq = ["what-is-dynalite", "what-consultant-does", "commissioning", "independent"].map((id) => faqById[id]);
 add({
   path: "/",
-  title: "Dynalite Consulting | Signify Dynalite design, programming & commissioning",
-  desc: "Independent Signify Dynalite consultant in Stockholm: lighting control system design, programming, DALI and DMX commissioning, integration, upgrades and support.",
-  jsonld: [{ "@context": "https://schema.org", "@graph": [orgLd, siteLd, { "@type": "WebPage", "@id": abs("/#webpage"), url: abs("/"), name: "Dynalite Consulting", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID }, inLanguage: "en" }] }],
-  hero: `<section class="hero"><div class="wrap"><div><p class="eyebrow">Signify Dynalite consultancy</p><h1>Lighting control that works the first time and the thousandth.</h1><p>We design, program, commission and support Dynalite systems for villas, hotels, offices and larger buildings. Clear scope, tidy job files and a documented handover.</p><div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn alt" href="/services/">See services</a></div></div><figure>${HERO_SVG}</figure></div></section>`,
-  body: `<section><div class="wrap"><h2>What we do</h2><p class="lead">Dynalite expertise across the whole life of an installation, from the first drawing to the next upgrade.</p><div class="grid">${SERVICES.map(
-    (s) => `<article class="card"><h3><a href="/services/#${s.slug}">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></article>`
+  title: "Dynalite Consulting | Signify Dynalite programming",
+  desc: "Independent Signify Dynalite consultant in Stockholm. System design, programming, DALI commissioning, integration, upgrades and support. Not a Signify partner.",
+  jsonld: [{ "@context": "https://schema.org", "@graph": [orgLd, personLd, siteLd, webPageLd("/", "Dynalite Consulting", ORG_ID)] }],
+  hero: `<section class="hero"><div class="wrap"><div><p class="eyebrow">Signify Dynalite consultancy</p><h1>Lighting control that works the first time and the thousandth.</h1><p>Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. The scope is written first. The owner keeps the job file.</p><div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn alt" href="/services/">See services</a></div></div><figure>${HERO_SVG}</figure></div></section>`,
+  body: `<section><div class="wrap"><h2>What we do</h2><p class="lead">One consultancy for the life of a Dynalite installation, from the first drawing to the next change.</p><div class="grid">${SERVICES.map(
+    (s) => `<article class="card"><h3><a href="/services/${s.slug}/">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></article>`
   ).join("")}</div></div></section>
 <section class="tint"><div class="wrap"><h2>How a project runs</h2><ol class="steps"><li><h3>Brief</h3><p>You describe the building, the drawings and the timeline by email.</p></li><li><h3>Design</h3><p>We agree areas, channels, DALI and DMX lines and scene concepts in writing.</p></li><li><h3>Program</h3><p>Presets, schedules and keypad logic are built and checked before site work.</p></li><li><h3>Commission</h3><p>On-site addressing, testing and fixes, then handover of the job file and scene card.</p></li></ol></div></section>
-<section><div class="wrap"><h2>Quick answers</h2>${homeFaq
-    .map((f) => `<details><summary>${esc(f.q)}</summary><div class="ans"><p>${esc(f.a)}</p></div></details>`)
-    .join("")}<p><a href="/faq/">All frequently asked questions</a></p></div></section>
+<section><div class="wrap"><h2>Answers</h2>${homeFaq.map((f) => `<article class="qa" id="${f.id}"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join("")}<p><a href="/faq/">All answers</a> · <a href="/glossary/">Glossary</a></p></div></section>
 <section class="tint"><div class="wrap"><h2>Talk to us about your Dynalite system</h2><p class="lead">Email a short description of the building and what you need.</p><p><a class="btn solid" href="mailto:${SITE.email}?subject=Dynalite%20project%20enquiry">Email ${SITE.email}</a></p><p class="notice">Dynalite Consulting is an independent consultancy, not an official Signify partner. Dynalite is a trademark of Signify.</p></div></section>`,
 });
 
 // ---------- Services
-const svcLd = SERVICES.map((s) => ({
-  "@type": "Service",
-  "@id": abs(`/services/#${s.slug}`),
-  name: s.name,
-  description: s.body,
-  serviceType: s.name,
-  provider: { "@id": ORG_ID },
-  areaServed: ["Sweden", "Europe"],
-  url: abs(`/services/#${s.slug}`),
-}));
+function serviceLd(s) {
+  return {
+    "@type": "Service",
+    "@id": abs(`/services/${s.slug}/#service`),
+    name: s.name,
+    description: s.body,
+    serviceType: s.name,
+    provider: { "@id": ORG_ID },
+    areaServed: ["Stockholm", "Sweden", "Europe"],
+    url: abs(`/services/${s.slug}/`),
+  };
+}
 add({
   path: "/services/",
-  title: "Dynalite Services | Design, Programming, Commissioning, Support",
-  desc: "Signify Dynalite services: system design, programming and scene design, commissioning, integration with blinds, HVAC and AV, upgrades, and remote or on-site support.",
+  title: "Dynalite services | Design, programming, commissioning",
+  desc: "Signify Dynalite services from an independent consultant: design, programming, commissioning, integration, upgrades and support.",
   h1: "Dynalite services",
-  lead: "Design, programming, commissioning, integration, upgrades and support for Signify Dynalite lighting control.",
+  lead: "Six services for Signify Dynalite lighting control. Each one has its own page.",
   crumbs: [[null, "Services"]],
   jsonld: [
-    { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": abs("/services/#webpage"), url: abs("/services/"), name: "Dynalite services", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } }, ...svcLd] },
+    { "@context": "https://schema.org", "@graph": [webPageLd("/services/", "Dynalite services", ORG_ID), ...SERVICES.map(serviceLd)] },
     crumbLd([["/", "Home"], ["/services/", "Services"]]),
   ],
   body: `<section><div class="wrap">${SERVICES.map(
-    (s) => `<article class="svc" id="${s.slug}"><h2>${esc(s.name)}</h2><p>${esc(s.body)}</p><ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></article>`
+    (s) => `<article class="svc" id="${s.slug}"><h2><a href="/services/${s.slug}/">${esc(s.name)}</a></h2><p>${esc(s.body)}</p><ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><p><a href="/services/${s.slug}/">Read ${esc(s.name)}</a></p></article>`
   ).join("")}<p><a class="btn solid" href="/contact/">Discuss your project</a></p></div></section>`,
 });
+
+for (const s of SERVICES) {
+  const path = `/services/${s.slug}/`;
+  const related = qaBlock(SERVICE_FAQ[s.slug] || []);
+  add({
+    path,
+    title: { integration: "Dynalite integration | Blinds, HVAC and AV", support: "Dynalite support | Fault finding and changes" }[s.slug] || `${s.name} | Dynalite Consulting`,
+    desc: s.short + " Independent Signify Dynalite consultancy in Stockholm.",
+    h1: s.name,
+    lead: s.short,
+    crumbs: [["/services/", "Services"], [null, s.name]],
+    jsonld: [
+      { "@context": "https://schema.org", "@graph": [webPageLd(path, s.name, abs(path + "#service")), serviceLd(s)] },
+      crumbLd([["/", "Home"], ["/services/", "Services"], [path, s.name]]),
+    ],
+    body: `<section><div class="wrap"><p>${esc(s.body)}</p><ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><h2>Related answers</h2>${related}<p><a class="btn solid" href="/contact/">Discuss this work</a></p><p><a href="/services/">All services</a></p></div></section>`,
+  });
+}
 
 // ---------- About
 add({
   path: "/about/",
-  title: "About Dynalite Consulting | Independent Dynalite Consultant, Stockholm",
+  title: "About Dynalite Consulting | Independent, Stockholm",
   desc: "Dynalite Consulting is an independent Signify Dynalite consultancy run by LineSpotting AB in Stockholm, led by software engineer David Radszuweit.",
   h1: "About Dynalite Consulting",
   lead: "An independent consultancy focused on one thing: Dynalite lighting control that behaves predictably.",
   crumbs: [[null, "About"]],
   jsonld: [
-    { "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", "@id": abs("/about/#webpage"), url: abs("/about/"), name: "About Dynalite Consulting", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } }, { "@type": "Person", "@id": abs("/about/#david"), name: SITE.person, jobTitle: "Dynalite consultant", worksFor: { "@id": ORG_ID }, sameAs: [SITE.linkedin] }] },
+    { "@context": "https://schema.org", "@graph": [{ ...webPageLd("/about/", "About Dynalite Consulting", PERSON_ID), "@type": "AboutPage" }, personLd] },
     crumbLd([["/", "Home"], ["/about/", "About"]]),
   ],
   body: `<section><div class="wrap"><h2>Who we are</h2><p>Dynalite Consulting is run by ${SITE.legalName} in ${SITE.locality}, Sweden. The work is led by ${SITE.person}, a software engineer who applies a programmer's discipline to lighting control: clear structure, documented changes and systems that do what they say.</p><p>We work with owners, architects, lighting designers, electrical contractors and integrators who need a Dynalite specialist for a project, a rescue or ongoing support.</p><h2>How we work</h2><ul class="ticks"><li>Written scope before work starts, in plain language.</li><li>Predictable behaviour: keypads win over sensors, large rooms fade together, night paths light only what they should.</li><li>The owner gets the final job file and a one-page scene card.</li><li>Every change after handover is logged.</li></ul><dl class="facts"><dt>Base</dt><dd>${SITE.locality}, Sweden</dd><dt>Company</dt><dd>${SITE.legalName}</dd><dt>System</dt><dd>Signify Dynalite (DyNet, DALI, DMX)</dd><dt>Languages</dt><dd>English, Swedish</dd><dt>Contact</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></dl><p class="notice"><strong>Independent:</strong> Dynalite Consulting is not an official Signify partner and holds no Signify certification claim on this site. Dynalite, Signify and Philips are trademarks of their respective owners.</p><p><a href="${SITE.linkedin}" rel="me noopener">${SITE.person} on LinkedIn</a></p></div></section>`,
@@ -277,22 +334,78 @@ add({
 // ---------- FAQ
 add({
   path: "/faq/",
-  title: "Dynalite FAQ | Scenes, DALI, Commissioning, System Builder",
-  desc: "Plain answers about Signify Dynalite: what it is, DALI and DMX, scenes and presets, commissioning, System Builder, integration, upgrades and job files.",
-  h1: "Dynalite frequently asked questions",
-  lead: "Short, direct answers about Signify Dynalite lighting control and how a project works.",
+  title: "Dynalite FAQ | Scenes, DALI, commissioning, job files",
+  desc: "Direct answers on Signify Dynalite: DALI, DyNet, presets, commissioning, System Builder, job files and taking over an existing system.",
+  h1: "Dynalite answers",
+  lead: "Short answers about Signify Dynalite lighting control and how a project with us works.",
   crumbs: [[null, "FAQ"]],
   jsonld: [
-    { "@context": "https://schema.org", "@type": "FAQPage", "@id": abs("/faq/#faq"), url: abs("/faq/"), mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": abs("/faq/#faq"),
+      url: abs("/faq/"),
+      name: "Dynalite answers",
+      isPartOf: { "@id": SITE_ID },
+      about: { "@id": ORG_ID },
+      inLanguage: "en",
+      dateModified: SITE.lastmod,
+      publisher: { "@id": ORG_ID },
+      mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
     crumbLd([["/", "Home"], ["/faq/", "FAQ"]]),
   ],
-  body: `<section><div class="wrap">${FAQS.map((f, i) => `<details${i === 0 ? " open" : ""}><summary><h2 style="font-size:1.05rem;margin:0;color:inherit">${esc(f.q)}</h2></summary><div class="ans"><p>${esc(f.a)}</p></div></details>`).join("")}<p style="margin-top:2rem">Still have a question? <a href="mailto:${SITE.email}">${SITE.email}</a></p></div></section>`,
+  body: `<section><div class="wrap">${qaBlock(FAQS.map((f) => f.id))}<p>Still have a question? <a href="mailto:${SITE.email}">${SITE.email}</a></p></div></section>`,
+});
+
+// ---------- Glossary
+add({
+  path: "/glossary/",
+  title: "Dynalite glossary | DyNet, DALI, preset, job file",
+  desc: "Short definitions of DyNet, DALI, presets, areas, channels, the job file and System Builder for Signify Dynalite projects.",
+  h1: "Dynalite glossary",
+  lead: "The words used on a Dynalite job, in one sentence each.",
+  crumbs: [[null, "Glossary"]],
+  jsonld: [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        webPageLd("/glossary/", "Dynalite glossary"),
+        {
+          "@type": "DefinedTermSet",
+          "@id": abs("/glossary/#terms"),
+          name: "Dynalite glossary",
+          hasDefinedTerm: TERMS.map((t) => ({
+            "@type": "DefinedTerm",
+            "@id": abs(`/glossary/#${t.id}`),
+            name: t.name,
+            description: t.a,
+            inDefinedTermSet: abs("/glossary/#terms"),
+          })),
+        },
+      ],
+    },
+    crumbLd([["/", "Home"], ["/glossary/", "Glossary"]]),
+  ],
+  body: `<section><div class="wrap">${TERMS.map((t) => `<article class="qa" id="${t.id}"><h2>${esc(t.name)}</h2><p>${esc(t.a)}</p></article>`).join("")}<p><a href="/faq/">Longer answers</a></p></div></section>`,
+});
+
+// ---------- Privacy
+add({
+  path: "/privacy/",
+  title: "Privacy | Dynalite Consulting",
+  desc: "Dynalite Consulting is a static site. Messages are email to info@linespotting.com. The company privacy policy is on linespotting.com.",
+  h1: "Privacy",
+  lead: "This site does not take messages into a database. Writing to us is an email.",
+  crumbs: [[null, "Privacy"]],
+  jsonld: [{ "@context": "https://schema.org", ...webPageLd("/privacy/", "Privacy") }, crumbLd([["/", "Home"], ["/privacy/", "Privacy"]])],
+  body: `<section><div class="wrap"><p>Dynalite Consulting is a static website run by ${SITE.legalName}. It does not run an account, a contact form that stores what you type, or a shop.</p><p>To reach us, email <a href="mailto:${SITE.email}">${SITE.email}</a>. The direct number is not published. After the email is read, we send the number back, because the phone line is under a high load.</p><p>The company privacy policy is <a href="https://linespotting.com/privacy-policy/">linespotting.com/privacy-policy</a>.</p></div></section>`,
 });
 
 // ---------- Contact
 add({
   path: "/contact/",
-  title: "Contact Dynalite Consulting | Request a Dynalite Quote",
+  title: "Contact Dynalite Consulting | Start a project",
   desc: "Contact Dynalite Consulting by email to discuss Signify Dynalite design, programming, commissioning or support. Based in Stockholm, Sweden.",
   h1: "Contact",
   lead: "Email is the way in. The direct number is not listed. After we read the note, we send it back by email. The phone line is under a high load, so that reply is the filter.",
@@ -330,40 +443,126 @@ const indexed = pages.filter((p) => !p.noindex);
 writeFileSync(
   join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed
-    .map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${SITE.lastmod}</lastmod><changefreq>monthly</changefreq><priority>${p.path === "/" ? "1.0" : "0.8"}</priority></url>`)
+    .map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${SITE.lastmod}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`
 );
 
-const bots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Amazonbot", "CCBot", "cohere-ai", "Meta-ExternalAgent", "MistralAI-User", "DuckAssistBot", "xAI-Bot", "GrokBot", "Bingbot", "Googlebot"];
 writeFileSync(
   join(OUT, "robots.txt"),
-  `# Dynalite Consulting: all crawlers, including AI search and answer engines, are welcome.\nUser-agent: *\nAllow: /\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}\nSitemap: ${abs("/sitemap.xml")}\n`
+  `# Answer-engine and search crawlers are allowed by the default group.\n# A named group is only needed when that bot's rule differs.\nUser-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`
 );
 
-const faqMd = FAQS.map((f) => `### ${f.q}\n${f.a}\n`).join("\n");
+const pageMd = (p) => {
+  const lines = [`# ${p.h1 || p.title}`, "", `> ${p.desc}`, ""];
+  if (p.path === "/") {
+    lines.push("Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. The scope is written first. The owner keeps the job file.", "");
+    lines.push(...SERVICES.map((s) => `- [${s.name}](${abs(`/services/${s.slug}/`)}): ${s.short}`));
+  }
+  const svc = SERVICES.find((s) => p.path === `/services/${s.slug}/`);
+  if (svc) {
+    lines.push(svc.body, "", ...svc.points.map((x) => `- ${x}`), "");
+    for (const id of SERVICE_FAQ[svc.slug] || []) {
+      const f = faqById[id];
+      if (f) lines.push(`## ${f.q}`, "", f.a, "");
+    }
+  }
+  if (p.path === "/services/") {
+    for (const s of SERVICES) lines.push(`## ${s.name}`, "", s.body, "", ...s.points.map((x) => `- ${x}`), "");
+  }
+  if (p.path === "/faq/") {
+    for (const f of FAQS) lines.push(`## ${f.q}`, "", f.a, "");
+  }
+  if (p.path === "/glossary/") {
+    for (const t of TERMS) lines.push(`## ${t.name}`, "", t.a, "");
+  }
+  if (p.path === "/about/") {
+    lines.push(
+      `${SITE.name} is run by ${SITE.legalName} in ${SITE.locality}, Sweden. The work is led by ${SITE.person}.`,
+      "",
+      "The consultancy is independent. It is not affiliated with, endorsed by or certified by Signify, and this site does not sell Dynalite products.",
+      ""
+    );
+  }
+  if (p.path === "/contact/" || p.path === "/privacy/") {
+    lines.push(
+      `Email ${SITE.email}. The direct number is not published. After the email is read, we send the number back, because the phone line is under a high load.`,
+      ""
+    );
+  }
+  if (p.path === "/privacy/") {
+    lines.push(`Company privacy policy: https://linespotting.com/privacy-policy/`, "");
+  }
+  lines.push(`Contact: ${SITE.email}`, `Updated: ${SITE.lastmod}`, `Canonical: ${abs(p.path)}`, "");
+  return lines.join("\n");
+};
+
+for (const p of indexed) {
+  const href = mdHref(p.path);
+  const file = join(OUT, href.replace(/^\//, ""));
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, pageMd(p));
+}
+
+const linkLine = (name, path, note) => `- [${name}](${mdHref(path)}): ${note}`;
 writeFileSync(
   join(OUT, "llms.txt"),
   `# ${SITE.name}
 
-> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by ${SITE.legalName}. Services: system design, programming and scene design, DALI and DMX commissioning, integration with blinds, HVAC, AV and security, upgrades and job recovery, and remote or on-site support. Not an official Signify partner; Dynalite is a trademark of Signify.
+> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by ${SITE.legalName}. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
 
-Contact: ${SITE.email}
+Base URL: ${SITE.url}/
+
+Contact: ${SITE.email}. The direct number is not published. It is sent by email after a note is read, because the phone line is under a high load.
+
+### Names
+Philips Lighting acquired Dynalite in 2009. Philips Lighting N.V. became Signify N.V. on 16 May 2018. The product brand became Signify Dynalite on 17 February 2026. Before that date it was Philips Dynalite.
 
 ## Pages
-- [Home](${abs("/")}): Overview of the consultancy and how a project runs.
-- [Services](${abs("/services/")}): Six Dynalite services with details.
-- [About](${abs("/about/")}): Who runs the consultancy and how we work.
-- [FAQ](${abs("/faq/")}): Direct answers about Dynalite, DALI, scenes, commissioning and job files.
-- [Contact](${abs("/contact/")}): How to start a project.
+${linkLine("Home", "/", "What the consultancy does and how a project runs.")}
+${linkLine("Services", "/services/", "Six Dynalite services, each with its own page.")}
+${SERVICES.map((s) => `- [${s.name}](${mdHref(`/services/${s.slug}/`)}): ${s.short}`).join("\n")}
+${linkLine("About", "/about/", "Who runs the consultancy.")}
+${linkLine("FAQ", "/faq/", "Direct answers on Dynalite, DALI, DyNet, scenes, commissioning and job files.")}
+${linkLine("Glossary", "/glossary/", "One-sentence definitions of DyNet, DALI, preset, area, channel, job file and System Builder.")}
+${linkLine("Contact", "/contact/", "How to start a project by email.")}
+${linkLine("Privacy", "/privacy/", "This site stores no form messages. Company policy is on linespotting.com.")}
 
-## Optional
-- [Full text for LLMs](${abs("/llms-full.txt")}): Services and FAQ as plain Markdown.
-- [Sitemap](${abs("/sitemap.xml")})
+## Full text
+- [Services, glossary and answers](/llms-full.txt): The same copy in one Markdown file.
 `
 );
+const faqMd = FAQS.map((f) => `## ${f.q}\n\n${f.a}\n`).join("\n");
 writeFileSync(
   join(OUT, "llms-full.txt"),
-  `# ${SITE.name}\n\n> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden (${SITE.legalName}). Contact: ${SITE.email}. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their respective owners.\n\n## Services\n\n${SERVICES.map((s) => `### ${s.name}\n${s.body}\n\n${s.points.map((p) => `- ${p}`).join("\n")}\n`).join("\n")}\n## Frequently asked questions\n\n${faqMd}`
+  `# ${SITE.name}
+
+> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden (${SITE.legalName}). Contact: ${SITE.email}. Not an official Signify partner. Updated ${SITE.lastmod}.
+
+## Services
+
+${SERVICES.map((s) => `## ${s.name}\n\n${s.body}\n\n${s.points.map((p) => `- ${p}`).join("\n")}\n`).join("\n")}
+## Glossary
+
+${TERMS.map((t) => `## ${t.name}\n\n${t.a}\n`).join("\n")}
+## Answers
+
+${faqMd}`
+);
+
+writeFileSync(
+  join(OUT, "popup.js"),
+  `(function(){
+  var key="dynalite-contact-popup";
+  var box=document.getElementById("contact-popup");
+  if(!box) return;
+  try{ if(sessionStorage.getItem(key)==="1") return; }catch(e){}
+  function shut(){ try{sessionStorage.setItem(key,"1");}catch(e){} box.hidden=true; document.body.style.overflow=""; }
+  box.addEventListener("click",function(ev){ if(ev.target===box) shut(); });
+  box.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",shut); });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!box.hidden) shut(); });
+  setTimeout(function(){ box.hidden=false; document.body.style.overflow="hidden"; var x=box.querySelector("[data-close]"); if(x) x.focus(); }, 800);
+})();
+`
 );
 
 writeFileSync(
@@ -378,16 +577,21 @@ writeFileSync(
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000
 /*.png
   Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
 /llms.txt
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
 /llms-full.txt
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/popup.js
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=86400
 `
 );
 console.log("built", pages.length, "pages");

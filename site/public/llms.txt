@@ -1,16 +1,28 @@
 # Dynalite Consulting
 
-> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by LineSpotting AB. Services: system design, programming and scene design, DALI and DMX commissioning, integration with blinds, HVAC, AV and security, upgrades and job recovery, and remote or on-site support. Not an official Signify partner; Dynalite is a trademark of Signify.
+> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by LineSpotting AB. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
 
-Contact: info@linespotting.com
+Base URL: https://dynalite.linespotting.com/
+
+Contact: info@linespotting.com. The direct number is not published. It is sent by email after a note is read, because the phone line is under a high load.
+
+### Names
+Philips Lighting acquired Dynalite in 2009. Philips Lighting N.V. became Signify N.V. on 16 May 2018. The product brand became Signify Dynalite on 17 February 2026. Before that date it was Philips Dynalite.
 
 ## Pages
-- [Home](https://dynalite.linespotting.com/): Overview of the consultancy and how a project runs.
-- [Services](https://dynalite.linespotting.com/services/): Six Dynalite services with details.
-- [About](https://dynalite.linespotting.com/about/): Who runs the consultancy and how we work.
-- [FAQ](https://dynalite.linespotting.com/faq/): Direct answers about Dynalite, DALI, scenes, commissioning and job files.
-- [Contact](https://dynalite.linespotting.com/contact/): How to start a project.
+- [Home](/index.md): What the consultancy does and how a project runs.
+- [Services](/services.md): Six Dynalite services, each with its own page.
+- [Dynalite system design and scoping](/services/design.md): Area, channel and network planning before anything is installed.
+- [Dynalite programming and scene design](/services/programming.md): Presets, schedules, keypads and logic that make a building feel finished.
+- [Commissioning and handover](/services/commissioning.md): On-site commissioning, testing and a documented handover.
+- [Integration with blinds, HVAC, AV and security](/services/integration.md): One system that coordinates light with the rest of the building.
+- [Upgrades, extensions and job recovery](/services/upgrades.md): Extend, modernise or take over an existing Dynalite system.
+- [Service, troubleshooting and remote support](/services/support.md): Fault finding, changes and ongoing support for installed systems.
+- [About](/about.md): Who runs the consultancy.
+- [FAQ](/faq.md): Direct answers on Dynalite, DALI, DyNet, scenes, commissioning and job files.
+- [Glossary](/glossary.md): One-sentence definitions of DyNet, DALI, preset, area, channel, job file and System Builder.
+- [Contact](/contact.md): How to start a project by email.
+- [Privacy](/privacy.md): This site stores no form messages. Company policy is on linespotting.com.
 
-## Optional
-- [Full text for LLMs](https://dynalite.linespotting.com/llms-full.txt): Services and FAQ as plain Markdown.
-- [Sitemap](https://dynalite.linespotting.com/sitemap.xml)
+## Full text
+- [Services, glossary and answers](/llms-full.txt): The same copy in one Markdown file.

@@ -4,7 +4,7 @@ export const SITE = {
   name: "Dynalite Consulting",
   legalName: "LineSpotting AB",
   email: "info@linespotting.com",
-  lastmod: "2026-12-04",
+  lastmod: "2026-12-09",
   locality: "Stockholm",
   country: "SE",
   linkedin: "https://www.linkedin.com/in/catalyser/",
@@ -64,55 +64,130 @@ export const SERVICES = [
 
 export const FAQS = [
   {
+    id: "what-is-dynalite",
     q: "What is Signify Dynalite?",
-    a: "Signify Dynalite is a network lighting control system. It uses distributed intelligence, so each part of a building can switch, dim and recall scenes without a single central controller doing all the work. It was known as Philips Dynalite before Signify renamed it in February 2026, and it is used in homes, hotels, offices and larger buildings.",
+    a: "Signify Dynalite is a networked lighting control system. Keypads, sensors and load controllers recall scenes locally, so one central processor does not have to run every room. Philips Lighting acquired Dynalite in 2009. The company Philips Lighting N.V. became Signify N.V. on 16 May 2018. The product kept the Philips Dynalite name until 17 February 2026, when Signify renamed that brand Signify Dynalite. It is used in homes, hotels, offices and larger buildings.",
   },
   {
+    id: "what-consultant-does",
     q: "What does a Dynalite consultant do?",
-    a: "A Dynalite consultant designs, programs, commissions and supports Dynalite lighting control systems. That covers planning areas, channels and DALI or DMX lines, writing presets and schedules in the Dynalite configuration software, commissioning on site, integrating blinds and other systems, and documenting the finished job for the owner.",
+    a: "A Dynalite consultant designs, programs, commissions and supports Dynalite lighting control. The work is the plan of areas, channels and DALI or DMX lines, the presets and schedules in System Builder, on-site commissioning, joins to blinds and other systems, and a documented job file for the owner.",
   },
   {
+    id: "commissioning",
     q: "What does commissioning a Dynalite system mean?",
-    a: "Commissioning means configuring and testing the devices so every input leads to the right output. A keypad, sensor or schedule must recall the channels and levels that the room should have. It includes addressing DALI drivers, assigning them to areas and channels, setting presets, and proving each control point works on site.",
+    a: "Commissioning means configuring and testing the devices so every input leads to the right output. A keypad, sensor or schedule must recall the channels and levels that the room should have. It includes addressing DALI drivers, assigning them to areas and channels, setting presets, and proving each control point on site.",
   },
   {
+    id: "preset",
     q: "What is a lighting scene or preset in Dynalite?",
-    a: "A preset, commonly called a scene, stores a level for each channel in an area. Recalling it fades those channels to the stored levels together. A channel can be excluded from a preset so that light stays untouched, and levels are set as percentages.",
+    a: "A preset, commonly called a scene, stores a level for each channel in an area. Recalling it fades those channels to the stored levels together. A channel can be excluded from a preset so that light stays untouched. Levels are set as percentages.",
   },
   {
+    id: "dali",
     q: "What is DALI and how does it work with Dynalite?",
-    a: "DALI (Digital Addressable Lighting Interface) is the digital protocol that many modern LED drivers use. A Dynalite DALI load controller translates between DALI and DyNet, so each driver can be its own channel while the rest of the building stays on one Dynalite network. One DALI line supports up to 64 drivers.",
+    a: "DALI (Digital Addressable Lighting Interface) is the digital protocol many LED drivers use. A DALI line has at most 64 control-gear addresses. A Dynalite DALI load controller joins that line to DyNet, so each driver can be its own channel while the rest of the building stays on one Dynalite network.",
   },
   {
+    id: "dali-scenes",
     q: "Why are DALI scenes limited to sixteen?",
-    a: "DALI drivers store up to sixteen scenes in the gear itself, so Dynalite recommends staying inside that limit for large rooms. Mapping a DALI group and scene makes all drivers in the group fade together. Recalling many separate levels one after another can make a big room ripple, an effect sometimes called a Mexican wave.",
+    a: "Each DALI driver stores up to sixteen scenes in the gear itself. Signify's guidance for large rooms is to stay inside that limit. Mapping a DALI group and scene makes the drivers in the group fade together. Recalling many separate levels one after another can make a big room ripple. That effect is sometimes called a Mexican wave.",
   },
   {
+    id: "preset-vs-dali",
+    q: "What is the difference between a Dynalite preset and a DALI scene?",
+    a: "A Dynalite preset is a level for each channel in an area, stored in the Dynalite system and recalled across DyNet. A DALI scene is one of the sixteen levels stored in the driver. Using the DALI scene for a whole group keeps a large room in sync. Stepping through individual channel levels is what makes the room ripple.",
+  },
+  {
+    id: "dynet",
+    q: "What is DyNet, and how is it different from DALI?",
+    a: "DyNet is Dynalite's own control protocol. It carries presets, joins and schedules between keypads, sensors and load controllers. A DALI line is the bus to the drivers on one controller. The DALI load controller joins the two. DyNet is not DALI, and it is not an IEC lighting bus.",
+  },
+  {
+    id: "integrate",
     q: "Can Dynalite integrate with blinds, HVAC, AV and security systems?",
-    a: "Yes. Dynalite can be integrated with blinds, air conditioning, security and audio-visual systems. A single preset can set light and shading together. Which systems can be joined depends on the interfaces installed, so integration is specified per project during design.",
+    a: "Yes, when the interfaces are actually installed. A preset can set light and shade together. Air conditioning, audio-visual and security systems can recall Dynalite scenes through a gateway. What can be joined is decided in the design, from the hardware on the job, not from a general promise.",
   },
   {
+    id: "system-builder",
     q: "What is System Builder?",
-    a: "System Builder is Dynalite's configuration software for commissioning. It is where areas, channels, presets, user interfaces and schedules are set up and where the job file is saved. Parts of a DALI network can be prepared in the software before anyone is on site and matched to the real drivers once the system is online.",
+    a: "System Builder is Signify's Windows software for commissioning Dynalite. Areas, channels, presets, user interfaces and schedules are set up there, and the project is saved as a job file. Parts of a DALI network can be prepared before anyone is on site and matched to the real drivers once the system is online.",
   },
   {
+    id: "job-file",
     q: "Who should keep the Dynalite job file?",
-    a: "The owner of the building should keep the job file, with a copy held by the programmer. Without the file, the next change has to start from a new survey instead of from the work already done. We hand over the final job file and a plain-language scene card at the end of every project.",
+    a: "The owner of the building should keep the job file, with a copy held by the programmer. Device read-back can recover settings stored in the gear. Labels, preset names and the project structure live in the job file. Without that file, the next change starts from a survey. We hand over the final job file and a plain-language scene card at the end of every project.",
   },
   {
+    id: "takeover",
     q: "Can an existing Dynalite system be upgraded or taken over?",
-    a: "Yes. An existing Dynalite system can be surveyed, documented, extended or migrated in stages, even when the original job file is missing. We read the installed devices, rebuild the job, and plan changes so the building keeps running during the work.",
+    a: "Yes. An existing system can be surveyed, documented, extended or migrated in stages, including when the original job file is missing. We read what is installed, rebuild the job, and plan the work so the building keeps running.",
   },
   {
+    id: "remote",
     q: "Do you work remotely or on site?",
-    a: "Both. Design, programming preparation and many support tasks can be done remotely, and remote access to a live system is possible where a network gateway is installed. Commissioning, DALI addressing and final testing are done on site. We work from Stockholm, Sweden and travel for projects.",
+    a: "Both. Design, programming preparation and many support tasks can be done remotely. A live system can be reached where a network gateway is installed. Commissioning, DALI addressing and the final test are done on site. We work from Stockholm, Sweden and travel for projects.",
   },
   {
+    id: "ready",
+    q: "What should be ready before a commissioning visit?",
+    a: "The controllers and drivers need power, the areas need a labelled plan, and a network gateway needs to be reachable if the job has one. Drawings and any existing job file shorten the visit. We confirm the list in the written scope, before travel is booked.",
+  },
+  {
+    id: "electrician",
+    q: "Can the electrician install the system and a specialist only program it?",
+    a: "Yes. An electrical contractor can install the boards, drivers, keypads and cabling. Programming, DALI addressing and scene design are a separate commissioning task. The written scope says where the installation ends and the programming begins.",
+  },
+  {
+    id: "independent",
     q: "Is Dynalite Consulting an official Signify partner?",
-    a: "No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with, endorsed by or certified by Signify. Dynalite, Signify and Philips are trademarks of their respective owners.",
+    a: "No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with, endorsed by or certified by Signify. Dynalite, Signify and Philips are trademarks of their respective owners. This site does not sell Dynalite products.",
   },
   {
-    q: "How do I get a quote or start a project?",
-    a: "Send an email to info@linespotting.com with a short description of the building, the number of areas or DALI lines, drawings if you have them, and your timeline. We reply with questions or a proposed scope. The direct telephone number is not published. After the email is read, we send the number back. The phone line is under a high load, so the reply is the filter.",
+    id: "start",
+    q: "How do I start a project?",
+    a: "Send an email to info@linespotting.com with the building, where it is, whether the work is new, an extension or a fault, the number of areas or DALI lines if you know them, drawings or a job file if you have them, and the timeline. We reply with questions or a proposed scope. The direct number is not published. After the email is read, we send the number back. The phone line is under a high load, so that reply is the filter.",
   },
 ];
+
+export const TERMS = [
+  {
+    id: "dynet",
+    name: "DyNet",
+    a: "Dynalite's own control protocol. It links keypads, sensors, load controllers and gateways. It is separate from the DALI line on a load controller.",
+  },
+  {
+    id: "dali",
+    name: "DALI",
+    a: "Digital Addressable Lighting Interface. The bus many LED drivers use. One line has at most 64 control-gear addresses. Each driver stores up to 16 scenes.",
+  },
+  {
+    id: "preset",
+    name: "Preset",
+    a: "A stored level for each channel in a Dynalite area, recalled together. Often called a scene. A channel can be left out so that light does not change.",
+  },
+  {
+    id: "area-channel",
+    name: "Area and channel",
+    a: "Dynalite's map of the building. An area is a room or a zone that recalls presets together. A channel is one controlled output inside that area, often one DALI driver or one group.",
+  },
+  {
+    id: "job-file",
+    name: "Job file",
+    a: "The System Builder project for a Dynalite spur. It holds names, structure and logic that a read-back of the devices does not fully replace. The building owner should keep it.",
+  },
+  {
+    id: "system-builder",
+    name: "System Builder",
+    a: "Signify's Windows program for commissioning Dynalite. The project saved from it is the job file.",
+  },
+];
+
+export const SERVICE_FAQ = {
+  design: ["what-is-dynalite", "ready"],
+  programming: ["preset", "preset-vs-dali"],
+  commissioning: ["commissioning", "electrician"],
+  integration: ["integrate", "dynet"],
+  upgrades: ["takeover", "job-file"],
+  support: ["remote", "start"],
+};
