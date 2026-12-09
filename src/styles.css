@@ -306,6 +306,73 @@ p.brand {
   color: var(--bg);
 }
 
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: end center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--night) 48%, transparent);
+}
+
+.popup {
+  position: relative;
+  width: min(28rem, 100%);
+  margin-bottom: 0.25rem;
+  padding: 1.35rem 1.35rem 1.2rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--night) 30%, transparent);
+}
+
+.popup h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 6vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.popup p {
+  margin: 0 0 0.7rem;
+}
+
+.popup .fine {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.popup-close {
+  float: right;
+  margin: -0.35rem -0.2rem 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  min-height: 44px;
+  padding: 0.4rem 0.2rem;
+}
+
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 720px) {
+  .popup-backdrop {
+    place-items: center;
+  }
+
+  .popup {
+    margin-bottom: 0;
+  }
+}
+
 .section,
 .page,
 body > section:not(.lead) {

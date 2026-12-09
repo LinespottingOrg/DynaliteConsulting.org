@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
+import { ContactPopup } from "@/components/contact-popup";
 
 const links = [
   { to: "/villas", label: "Houses" },
@@ -47,6 +48,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         <a href="https://marijana.pages.dev/">marijana.pages.dev</a>. They are examples, not listings.
       </p>
       <main>{children}</main>
+      <ContactPopup />
       <footer className="site-footer">
         <p className="brand">Dynalite Consulting</p>
         <p>Signify Dynalite, programmed for luxury villas. Fifteen years of software, applied to houses.</p>

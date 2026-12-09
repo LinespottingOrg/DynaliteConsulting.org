@@ -75,6 +75,14 @@ footer.site .cols{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:spac
 dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;margin:1.2rem 0}dl.facts dt{font-weight:650;color:var(--navy)}dl.facts dd{margin:0}
 @media(max-width:52rem){.hero .wrap{grid-template-columns:1fr}.hero{padding:2.8rem 0 3rem}}
 @media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s,color .15s,border-color .15s}}
+.popup-back{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:1rem;background:rgba(10,31,61,.48)}
+.popup{width:min(28rem,100%);background:#fff;color:var(--ink);border-radius:.85rem;padding:1.3rem 1.3rem 1.15rem;box-shadow:0 18px 50px rgba(10,31,61,.28)}
+.popup h2{margin:.15rem 0 .45rem;font-size:1.7rem}
+.popup p{margin:0 0 .7rem}
+.popup .eyebrow{color:var(--blue)}
+.popup-x{float:right;border:0;background:transparent;color:var(--muted);font:inherit;min-height:44px;cursor:pointer}
+.popup-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+@media(min-width:720px){.popup-back{place-items:center}}
 `.replace(/\n/g, "").trim();
 
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 6.5a6.2 6.2 0 0 0-3.6 11.2c.6.5 1 1.2 1 2v.8h5.2v-.8c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 16 6.5Z" fill="#fff"/><path d="M13.6 23h4.8M14.4 25.4h3.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`;
@@ -145,7 +153,33 @@ ${graph}
 ${hero || ""}${head}
 ${body}
 </main>
-<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a></p><p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify.</p><p>&copy; 2026 ${SITE.legalName}</p></div></footer>
+<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a></p><p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>&copy; 2026 ${SITE.legalName}</p></div></footer>
+${
+  path === "/contact/" || path === "/404.html"
+    ? ""
+    : `<div class="popup-back" id="contact-popup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+<button class="popup-x" type="button" data-close>Close</button>
+<p class="eyebrow">World-leading consulting</p>
+<h2 id="popup-title">Contact us now</h2>
+<p>Dynalite programming for luxury villas, hotels and larger buildings. Fifteen years of software, applied to houses that have to feel finished after dark.</p>
+<p class="notice">Write first. The direct number is sent back by email. The phone line is under a high load.</p>
+<div class="popup-actions"><a class="btn solid" href="/contact/">Contact us now</a><button class="btn alt" type="button" data-close style="color:var(--navy);border-color:var(--line)">Not now</button></div>
+</div></div>
+<script>
+(function(){
+  var key="dynalite-contact-popup";
+  var box=document.getElementById("contact-popup");
+  if(!box) return;
+  try{ if(sessionStorage.getItem(key)==="1") return; }catch(e){}
+  function shut(){ try{sessionStorage.setItem(key,"1");}catch(e){} box.hidden=true; document.body.style.overflow=""; }
+  box.addEventListener("click",function(ev){ if(ev.target===box) shut(); });
+  box.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",shut); });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!box.hidden) shut(); });
+  setTimeout(function(){ box.hidden=false; document.body.style.overflow="hidden"; var x=box.querySelector("[data-close]"); if(x) x.focus(); }, 800);
+})();
+</script>`
+}
 </body>
 </html>
 `;
@@ -261,7 +295,7 @@ add({
   title: "Contact Dynalite Consulting | Request a Dynalite Quote",
   desc: "Contact Dynalite Consulting by email to discuss Signify Dynalite design, programming, commissioning or support. Based in Stockholm, Sweden.",
   h1: "Contact",
-  lead: "Email is the best way to reach us. Tell us about the building and what you need.",
+  lead: "Email is the way in. The direct number is not listed. After we read the note, we send it back by email. The phone line is under a high load, so that reply is the filter.",
   crumbs: [[null, "Contact"]],
   jsonld: [
     { "@context": "https://schema.org", "@type": "ContactPage", "@id": abs("/contact/#webpage"), url: abs("/contact/"), name: "Contact Dynalite Consulting", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } },

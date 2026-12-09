@@ -113,6 +113,6 @@ export const FAQS = [
   },
   {
     q: "How do I get a quote or start a project?",
-    a: "Send an email to info@linespotting.com with a short description of the building, the number of areas or DALI lines, drawings if you have them, and your timeline. We reply with questions or a proposed scope.",
+    a: "Send an email to info@linespotting.com with a short description of the building, the number of areas or DALI lines, drawings if you have them, and your timeline. We reply with questions or a proposed scope. The direct telephone number is not published. After the email is read, we send the number back. The phone line is under a high load, so the reply is the filter.",
   },
 ];
