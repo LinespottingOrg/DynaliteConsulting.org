@@ -18,5 +18,5 @@ Signify Dynalite is a networked lighting control system. Keypads, sensors and lo
 The controllers and drivers need power, the areas need a labelled plan, and a network gateway needs to be reachable if the job has one. Drawings and any existing job file shorten the visit. We confirm the list in the written scope, before travel is booked.
 
 Contact: info@linespotting.com
-Updated: 2026-12-09
-Canonical: https://dynalite.linespotting.com/services/design/
+Updated: 2026-12-10
+Canonical: https://dynaliteconsulting.com/services/design/

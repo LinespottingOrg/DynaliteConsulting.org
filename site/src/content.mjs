@@ -1,10 +1,10 @@
 // Single source of truth for all copy. Edit here, then run `node build.mjs`.
 export const SITE = {
-  url: "https://dynalite.linespotting.com",
+  url: "https://dynaliteconsulting.com",
   name: "Dynalite Consulting",
   legalName: "LineSpotting AB",
   email: "info@linespotting.com",
-  lastmod: "2026-12-09",
+  lastmod: "2026-12-10",
   locality: "Stockholm",
   country: "SE",
   linkedin: "https://www.linkedin.com/in/catalyser/",

@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dynalite.linespotting.com/sitemap.xml
+Sitemap: https://dynaliteconsulting.com/sitemap.xml

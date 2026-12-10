@@ -18,5 +18,5 @@ Yes. An existing system can be surveyed, documented, extended or migrated in sta
 The owner of the building should keep the job file, with a copy held by the programmer. Device read-back can recover settings stored in the gear. Labels, preset names and the project structure live in the job file. Without that file, the next change starts from a survey. We hand over the final job file and a plain-language scene card at the end of every project.
 
 Contact: info@linespotting.com
-Updated: 2026-12-09
-Canonical: https://dynalite.linespotting.com/services/upgrades/
+Updated: 2026-12-10
+Canonical: https://dynaliteconsulting.com/services/upgrades/

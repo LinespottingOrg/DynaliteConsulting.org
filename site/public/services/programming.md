@@ -18,5 +18,5 @@ A preset, commonly called a scene, stores a level for each channel in an area. R
 A Dynalite preset is a level for each channel in an area, stored in the Dynalite system and recalled across DyNet. A DALI scene is one of the sixteen levels stored in the driver. Using the DALI scene for a whole group keeps a large room in sync. Stepping through individual channel levels is what makes the room ripple.
 
 Contact: info@linespotting.com
-Updated: 2026-12-09
-Canonical: https://dynalite.linespotting.com/services/programming/
+Updated: 2026-12-10
+Canonical: https://dynaliteconsulting.com/services/programming/
