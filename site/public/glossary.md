@@ -27,5 +27,5 @@ The System Builder project for a Dynalite spur. It holds names, structure and lo
 Signify's Windows program for commissioning Dynalite. The project saved from it is the job file.
 
 Contact: info@linespotting.com
-Updated: 2026-12-10
+Updated: 2026-12-11
 Canonical: https://dynaliteconsulting.com/glossary/

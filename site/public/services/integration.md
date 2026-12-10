@@ -18,5 +18,5 @@ Yes, when the interfaces are actually installed. A preset can set light and shad
 DyNet is Dynalite's own control protocol. It carries presets, joins and schedules between keypads, sensors and load controllers. A DALI line is the bus to the drivers on one controller. The DALI load controller joins the two. DyNet is not DALI, and it is not an IEC lighting bus.
 
 Contact: info@linespotting.com
-Updated: 2026-12-10
+Updated: 2026-12-11
 Canonical: https://dynaliteconsulting.com/services/integration/

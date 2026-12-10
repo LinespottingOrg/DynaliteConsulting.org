@@ -165,7 +165,7 @@ ${graph}
 ${hero || ""}${head}
 ${body}
 </main>
-<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a></p><p><a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
+<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a></p><p><a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
 ${
   path === "/contact/" || path === "/404.html"
     ? ""
@@ -214,6 +214,11 @@ const orgLd = {
     "Independent consultancy for Signify Dynalite lighting control: system design, programming, commissioning, integration, upgrades and support.",
   email: SITE.email,
   address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressCountry: SITE.country },
+  location: {
+    "@type": "Place",
+    name: SITE.office,
+    address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressCountry: SITE.country },
+  },
   areaServed: [
     { "@type": "City", name: "Stockholm" },
     { "@type": "Country", name: "Sweden" },
@@ -328,7 +333,7 @@ add({
     { "@context": "https://schema.org", "@graph": [{ ...webPageLd("/about/", "About Dynalite Consulting", PERSON_ID), "@type": "AboutPage" }, personLd] },
     crumbLd([["/", "Home"], ["/about/", "About"]]),
   ],
-  body: `<section><div class="wrap"><h2>Who we are</h2><p>Dynalite Consulting is run by ${SITE.legalName} in ${SITE.locality}, Sweden. The work is led by ${SITE.person}, a software engineer who applies a programmer's discipline to lighting control: clear structure, documented changes and systems that do what they say.</p><p>We work with owners, architects, lighting designers, electrical contractors and integrators who need a Dynalite specialist for a project, a rescue or ongoing support.</p><h2>How we work</h2><ul class="ticks"><li>Written scope before work starts, in plain language.</li><li>Predictable behaviour: keypads win over sensors, large rooms fade together, night paths light only what they should.</li><li>The owner gets the final job file and a one-page scene card.</li><li>Every change after handover is logged.</li></ul><dl class="facts"><dt>Base</dt><dd>${SITE.locality}, Sweden</dd><dt>Company</dt><dd>${SITE.legalName}</dd><dt>System</dt><dd>Signify Dynalite (DyNet, DALI, DMX)</dd><dt>Languages</dt><dd>English, Swedish</dd><dt>Contact</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></dl><p class="notice"><strong>Independent:</strong> Dynalite Consulting is not an official Signify partner and holds no Signify certification claim on this site. Dynalite, Signify and Philips are trademarks of their respective owners.</p><p><a href="${SITE.linkedin}" rel="me noopener">${SITE.person} on LinkedIn</a></p></div></section>`,
+  body: `<section><div class="wrap"><h2>Who we are</h2><p>Dynalite Consulting is run by ${SITE.legalName}. The ${SITE.office.toLowerCase()} is in ${SITE.locality}, Sweden. The work is led by ${SITE.person}, a software engineer who applies a programmer's discipline to lighting control: clear structure, documented changes and systems that do what they say.</p><p>We work with owners, architects, lighting designers, electrical contractors and integrators who need a Dynalite specialist for a project, a rescue or ongoing support.</p><h2>How we work</h2><ul class="ticks"><li>Written scope before work starts, in plain language.</li><li>Predictable behaviour: keypads win over sensors, large rooms fade together, night paths light only what they should.</li><li>The owner gets the final job file and a one-page scene card.</li><li>Every change after handover is logged.</li></ul><dl class="facts"><dt>Office</dt><dd>${SITE.office}, ${SITE.locality}, Sweden</dd><dt>Company</dt><dd>${SITE.legalName}</dd><dt>System</dt><dd>Signify Dynalite (DyNet, DALI, DMX)</dd><dt>Languages</dt><dd>English, Swedish</dd><dt>Contact</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></dl><p class="notice"><strong>Independent:</strong> Dynalite Consulting is not an official Signify partner and holds no Signify certification claim on this site. Dynalite, Signify and Philips are trademarks of their respective owners.</p><p><a href="${SITE.linkedin}" rel="me noopener">${SITE.person} on LinkedIn</a></p></div></section>`,
 });
 
 // ---------- FAQ
@@ -414,7 +419,7 @@ add({
     { "@context": "https://schema.org", "@type": "ContactPage", "@id": abs("/contact/#webpage"), url: abs("/contact/"), name: "Contact Dynalite Consulting", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } },
     crumbLd([["/", "Home"], ["/contact/", "Contact"]]),
   ],
-  body: `<section><div class="wrap"><p class="mail"><a href="mailto:${SITE.email}?subject=Dynalite%20project%20enquiry">${SITE.email}</a></p><p>${SITE.legalName}, ${SITE.locality}, Sweden</p><h2>What to include</h2><ul class="ticks"><li>Type and size of building, and where it is.</li><li>New installation, extension, upgrade or fault finding.</li><li>Number of areas, DALI lines or DMX universes, if known.</li><li>Drawings or an existing job file, if you have them.</li><li>Your timeline.</li></ul><p>We reply by email with questions or a proposed scope.</p><p class="notice">Dynalite Consulting is an independent consultancy, not an official Signify partner. Dynalite is a trademark of Signify.</p></div></section>`,
+  body: `<section><div class="wrap"><p class="mail"><a href="mailto:${SITE.email}?subject=Dynalite%20project%20enquiry">${SITE.email}</a></p><p>${SITE.legalName}<br>${SITE.office}<br>${SITE.locality}, Sweden</p><h2>What to include</h2><ul class="ticks"><li>Type and size of building, and where it is.</li><li>New installation, extension, upgrade or fault finding.</li><li>Number of areas, DALI lines or DMX universes, if known.</li><li>Drawings or an existing job file, if you have them.</li><li>Your timeline.</li></ul><p>We reply by email with questions or a proposed scope.</p><p class="notice">Dynalite Consulting is an independent consultancy, not an official Signify partner. Dynalite is a trademark of Signify.</p></div></section>`,
 });
 
 // ---------- 404 (noindex)
@@ -477,7 +482,7 @@ const pageMd = (p) => {
   }
   if (p.path === "/about/") {
     lines.push(
-      `${SITE.name} is run by ${SITE.legalName} in ${SITE.locality}, Sweden. The work is led by ${SITE.person}.`,
+      `${SITE.name} is run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden. The work is led by ${SITE.person}.`,
       "",
       "The consultancy is independent. It is not affiliated with, endorsed by or certified by Signify, and this site does not sell Dynalite products.",
       ""
@@ -508,7 +513,7 @@ writeFileSync(
   join(OUT, "llms.txt"),
   `# ${SITE.name}
 
-> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden, run by ${SITE.legalName}. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
+> Independent Signify Dynalite lighting control consultancy. ${SITE.legalName}, ${SITE.office}, ${SITE.locality}, Sweden. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
 
 Base URL: ${SITE.url}/
 
@@ -536,7 +541,7 @@ writeFileSync(
   join(OUT, "llms-full.txt"),
   `# ${SITE.name}
 
-> Independent Signify Dynalite lighting control consultancy in Stockholm, Sweden (${SITE.legalName}). Contact: ${SITE.email}. Not an official Signify partner. Updated ${SITE.lastmod}.
+> Independent Signify Dynalite lighting control consultancy. ${SITE.legalName}, ${SITE.office}, ${SITE.locality}, Sweden. Contact: ${SITE.email}. Not an official Signify partner. Updated ${SITE.lastmod}.
 
 ## Services
 

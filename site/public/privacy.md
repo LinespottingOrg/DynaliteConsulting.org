@@ -7,5 +7,5 @@ Email info@linespotting.com. The direct number is not published. After the email
 Company privacy policy: https://linespotting.com/privacy-policy/
 
 Contact: info@linespotting.com
-Updated: 2026-12-10
+Updated: 2026-12-11
 Canonical: https://dynaliteconsulting.com/privacy/

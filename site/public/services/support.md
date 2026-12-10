@@ -18,5 +18,5 @@ Both. Design, programming preparation and many support tasks can be done remotel
 Send an email to info@linespotting.com with the building, where it is, whether the work is new, an extension or a fault, the number of areas or DALI lines if you know them, drawings or a job file if you have them, and the timeline. We reply with questions or a proposed scope. The direct number is not published. After the email is read, we send the number back. The phone line is under a high load, so that reply is the filter.
 
 Contact: info@linespotting.com
-Updated: 2026-12-10
+Updated: 2026-12-11
 Canonical: https://dynaliteconsulting.com/services/support/
