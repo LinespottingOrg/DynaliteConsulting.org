@@ -77,11 +77,13 @@ dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;mar
 @media(max-width:52rem){.hero .wrap{grid-template-columns:1fr}.hero{padding:2.8rem 0 3rem}}
 @media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s,color .15s,border-color .15s}}
 .popup-back{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:1rem;background:rgba(10,31,61,.48)}
+.popup-back[hidden]{display:none !important}
 .popup{width:min(28rem,100%);background:#fff;color:var(--ink);border-radius:.85rem;padding:1.3rem 1.3rem 1.15rem;box-shadow:0 18px 50px rgba(10,31,61,.28)}
+.popup-top{display:flex;justify-content:flex-end;margin:-.4rem -.4rem .2rem}
 .popup h2{margin:.15rem 0 .45rem;font-size:1.7rem}
 .popup p{margin:0 0 .7rem}
 .popup .eyebrow{color:var(--blue)}
-.popup-x{float:right;border:0;background:transparent;color:var(--muted);font:inherit;min-height:44px;cursor:pointer}
+.popup-x{border:0;background:transparent;color:var(--navy);font:inherit;font-weight:650;min-height:44px;min-width:44px;padding:0 .6rem;cursor:pointer}
 .popup-actions{display:flex;flex-wrap:wrap;gap:.6rem}
 @media(min-width:720px){.popup-back{place-items:center}}
 `.replace(/\n/g, "").trim();
@@ -171,12 +173,12 @@ ${
     ? ""
     : `<div class="popup-back" id="contact-popup" hidden>
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-<button class="popup-x" type="button" data-close>Close</button>
+<div class="popup-top"><button class="popup-x" type="button" data-close>Close</button></div>
 <p class="eyebrow">Independent consultancy</p>
 <h2 id="popup-title">Contact us now</h2>
 <p>Dynalite programming for villas, hotels and larger buildings. The job is finished when the building behaves the same way after dark as it does on the drawing.</p>
 <p class="notice">Write first. The direct number is sent back by email. The phone line is under a high load.</p>
-<div class="popup-actions"><a class="btn solid" href="/contact/">Contact us now</a><button class="btn alt" type="button" data-close style="color:var(--navy);border-color:var(--line)">Not now</button></div>
+<div class="popup-actions"><a class="btn solid" href="/contact/">Contact us now</a></div>
 </div></div>
 <script src="/popup.js" defer></script>`
 }
@@ -561,10 +563,15 @@ writeFileSync(
   var box=document.getElementById("contact-popup");
   if(!box) return;
   try{ if(sessionStorage.getItem(key)==="1") return; }catch(e){}
-  function shut(){ try{sessionStorage.setItem(key,"1");}catch(e){} box.hidden=true; document.body.style.overflow=""; }
-  box.addEventListener("click",function(ev){ if(ev.target===box) shut(); });
-  box.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",shut); });
-  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!box.hidden) shut(); });
+  function shut(ev){
+    if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+    try{sessionStorage.setItem(key,"1");}catch(e){}
+    box.hidden=true;
+    document.body.style.overflow="";
+  }
+  box.addEventListener("click",function(ev){ if(ev.target===box) shut(ev); });
+  box.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click",function(ev){ shut(ev); }); });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!box.hidden) shut(ev); });
   setTimeout(function(){ box.hidden=false; document.body.style.overflow="hidden"; var x=box.querySelector("[data-close]"); if(x) x.focus(); }, 800);
 })();
 `
