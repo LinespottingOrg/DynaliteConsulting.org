@@ -1,10 +1,10 @@
 # About Dynalite Consulting
 
-> Dynalite Consulting is a fully certified Signify Dynalite consultancy run by LineSpotting AB. David Radszuweit was the first fully certified entity in Sweden.
+> Dynalite Consulting is a fully certified Signify Dynalite consultancy run by LineSpotting AB. Installing Philips Dynalite since 2010. David Radszuweit was the first fully certified entity in Sweden.
 
 Dynalite Consulting is run by LineSpotting AB. Global Head Office, Stockholm, Sweden. The work is led by David Radszuweit.
 
-We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.
+We started installing Philips Dynalite in 2010. We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.
 
 - Lighting Controls Fundamentals, 25 October 2016, Philips Dynalite
 - EnvisionProject Level 1, 26 October 2016, Philips Dynalite

@@ -2,7 +2,7 @@
 
 > Fully certified Signify Dynalite services: design, programming, commissioning, integration, upgrades and support.
 
-We are fully certified. David Radszuweit was the first fully certified entity in Sweden.
+We started installing Philips Dynalite in 2010. We are fully certified. David Radszuweit was the first fully certified entity in Sweden.
 
 ## Dynalite system design and scoping
 
