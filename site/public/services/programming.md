@@ -1,6 +1,6 @@
 # Dynalite programming and scene design
 
-> Presets, schedules, keypads and logic that make a building feel finished. Independent Signify Dynalite consultancy in Stockholm.
+> Presets, schedules, keypads and logic that make a building feel finished. Fully certified Signify Dynalite consultancy in Stockholm.
 
 Programming is where a Dynalite installation becomes a place people want to be in. We configure areas, channels, presets, joins, schedules, sensor behaviour and keypad logic in Signify's Dynalite configuration software. The target is a system that behaves predictably: a pressed keypad is never contradicted by a sensor a moment later, large rooms fade together, and a night path lights only what it should.
 

@@ -1,6 +1,6 @@
 # Upgrades, extensions and job recovery
 
-> Extend, modernise or take over an existing Dynalite system. Independent Signify Dynalite consultancy in Stockholm.
+> Extend, modernise or take over an existing Dynalite system. Fully certified Signify Dynalite consultancy in Stockholm.
 
 Many Dynalite systems outlive their original programmer. We survey an existing installation, recover or rebuild the job when the file is missing, add new areas and fixtures, and plan staged upgrades that keep the building running. If the system has grown messy, we tidy the structure and document it so the next change starts from facts instead of a fresh survey.
 

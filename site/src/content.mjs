@@ -143,12 +143,12 @@ export const FAQS = [
   {
     id: "independent",
     q: "Is Dynalite Consulting an official Signify partner?",
-    a: "No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with or endorsed by Signify, and it does not sell Dynalite products. Dynalite, Signify and Philips are trademarks of their respective owners. The course certificates are named on the FAQ.",
+    a: "No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with or endorsed by Signify, and it does not sell Dynalite products. We are fully certified. David Radszuweit was the first fully certified entity in Sweden. Dynalite, Signify and Philips are trademarks of their respective owners. The certificates are named on the FAQ.",
   },
   {
     id: "certificates",
     q: "Which Dynalite certificates are held?",
-    a: "David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.",
+    a: "We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.",
     list: [
       "Lighting Controls Fundamentals, 25 October 2016, Philips Dynalite",
       "EnvisionProject Level 1, 26 October 2016, Philips Dynalite",

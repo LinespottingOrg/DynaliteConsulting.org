@@ -1,6 +1,6 @@
 # Dynalite system design and scoping
 
-> Area, channel and network planning before anything is installed. Independent Signify Dynalite consultancy in Stockholm.
+> Area, channel and network planning before anything is installed. Fully certified Signify Dynalite consultancy in Stockholm.
 
 A clear design makes the rest of the job quick. We read the architect's and lighting designer's drawings and turn them into a Dynalite plan: areas, channels, DALI and DMX lines, load controllers, keypads, sensors, gateways and the network between them. You get a written scope, a bill of control points, and a scene concept in plain words, so the electrical contractor, the integrator and the owner all agree before work starts.
 

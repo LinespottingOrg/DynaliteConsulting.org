@@ -1,6 +1,6 @@
 # Commissioning and handover
 
-> On-site commissioning, testing and a documented handover. Independent Signify Dynalite consultancy in Stockholm.
+> On-site commissioning, testing and a documented handover. Fully certified Signify Dynalite consultancy in Stockholm.
 
 Commissioning means making every input lead to the right output, then proving it on site. We enumerate and address DALI drivers, assign them to areas and channels, test every keypad, sensor and schedule, and fix what the walk-through finds. The job ends with a handover: the final job file for the owner, a short scene card in ordinary language, and a list of what was tested.
 

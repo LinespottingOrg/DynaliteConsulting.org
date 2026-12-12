@@ -1,6 +1,6 @@
 # Integration with blinds, HVAC, AV and security
 
-> One system that coordinates light with the rest of the building. Independent Signify Dynalite consultancy in Stockholm.
+> One system that coordinates light with the rest of the building. Fully certified Signify Dynalite consultancy in Stockholm.
 
 Dynalite can sit alongside blinds, air conditioning, audio-visual, security and building-management systems. We plan and configure the interfaces so one scene can set the light and the shade together, and so third-party systems can recall Dynalite scenes through a gateway. What can be joined depends on the interfaces actually installed, so we confirm that in the design stage.
 

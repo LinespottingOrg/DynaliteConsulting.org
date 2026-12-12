@@ -1,6 +1,6 @@
 # Service, troubleshooting and remote support
 
-> Fault finding, changes and ongoing support for installed systems. Independent Signify Dynalite consultancy in Stockholm.
+> Fault finding, changes and ongoing support for installed systems. Fully certified Signify Dynalite consultancy in Stockholm.
 
 When a keypad does nothing, a scene looks wrong or a DALI line misbehaves, we find the cause and fix it. We work on site or remotely where the system has a network gateway, and we keep every change documented. Support can be a one-off visit or an ongoing arrangement with a named contact who knows your job.
 

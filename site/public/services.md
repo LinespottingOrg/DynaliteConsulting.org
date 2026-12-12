@@ -1,6 +1,8 @@
 # Dynalite services
 
-> Signify Dynalite services from an independent consultant: design, programming, commissioning, integration, upgrades and support.
+> Fully certified Signify Dynalite services: design, programming, commissioning, integration, upgrades and support.
+
+We are fully certified. David Radszuweit was the first fully certified entity in Sweden.
 
 ## Dynalite system design and scoping
 

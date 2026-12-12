@@ -1,8 +1,8 @@
 # Dynalite Consulting | Signify Dynalite programming
 
-> Independent Signify Dynalite consultant in Stockholm. System design, programming, DALI commissioning, integration, upgrades and support. Not a Signify partner.
+> Fully certified Signify Dynalite consultant in Stockholm. David Radszuweit was the first fully certified entity in Sweden. Design, programming, commissioning, integration, upgrades and support.
 
-Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. The scope is written first. The owner keeps the job file.
+Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The scope is written first. The owner keeps the job file.
 
 Exempelvilla Klippudden is the System Builder example. Dimming is a DDBC320-DALI. Heater, tumble dryer and washing machine are on/off channels on a DDRC420FR. Motion is DUS360CS-D in the entry, hall and WC, and DUS804CS-UP in the laundry and garage. The gateway is a PDDEG-S.
 

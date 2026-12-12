@@ -64,11 +64,11 @@ Yes. An electrical contractor can install the boards, drivers, keypads and cabli
 
 ## Is Dynalite Consulting an official Signify partner?
 
-No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with or endorsed by Signify, and it does not sell Dynalite products. Dynalite, Signify and Philips are trademarks of their respective owners. The course certificates are named on the FAQ.
+No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with or endorsed by Signify, and it does not sell Dynalite products. We are fully certified. David Radszuweit was the first fully certified entity in Sweden. Dynalite, Signify and Philips are trademarks of their respective owners. The certificates are named on the FAQ.
 
 ## Which Dynalite certificates are held?
 
-David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.
+We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.
 - Lighting Controls Fundamentals, 25 October 2016, Philips Dynalite
 - EnvisionProject Level 1, 26 October 2016, Philips Dynalite
 - System Builder Level 1 - English, 26 October 2016, Signify

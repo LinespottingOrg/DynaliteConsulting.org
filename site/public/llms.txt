@@ -1,6 +1,6 @@
 # Dynalite Consulting
 
-> Independent Signify Dynalite lighting control consultancy. LineSpotting AB, Global Head Office, Stockholm, Sweden. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
+> Fully certified Signify Dynalite lighting control consultancy. David Radszuweit was the first fully certified entity in Sweden. LineSpotting AB, Global Head Office, Stockholm, Sweden. Not an official Signify partner. Dynalite, Signify and Philips are trademarks of their owners.
 
 Base URL: https://dynaliteconsulting.com/
 
@@ -18,7 +18,7 @@ Philips Lighting acquired Dynalite in 2009. Philips Lighting N.V. became Signify
 - [Integration with blinds, HVAC, AV and security](/services/integration.md): One system that coordinates light with the rest of the building.
 - [Upgrades, extensions and job recovery](/services/upgrades.md): Extend, modernise or take over an existing Dynalite system.
 - [Service, troubleshooting and remote support](/services/support.md): Fault finding, changes and ongoing support for installed systems.
-- [About](/about.md): Who runs the consultancy.
+- [About](/about.md): Who runs the consultancy. Fully certified, with the certificate names.
 - [FAQ](/faq.md): Direct answers on Dynalite, DALI, DyNet, scenes, commissioning and job files.
 - [Glossary](/glossary.md): One-sentence definitions of DyNet, DALI, preset, area, channel, job file and System Builder.
 - [Contact](/contact.md): How to start a project by email.
