@@ -79,7 +79,6 @@ footer.site .cols{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:spac
 dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;margin:1.2rem 0}dl.facts dt{font-weight:650;color:var(--navy)}dl.facts dd{margin:0}
 @media(max-width:52rem){.hero{padding:2.8rem 0 3.2rem;min-height:0}.hero-shade{background:linear-gradient(180deg,rgba(10,31,61,.88) 0%,rgba(10,31,61,.62) 70%,rgba(10,31,61,.4) 100%)}}
 @media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s,color .15s,border-color .15s}}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 .popup-back{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:1rem;background:rgba(10,31,61,.48)}
 .popup-back[hidden]{display:none !important}
 .popup{width:min(28rem,100%);background:#fff;color:var(--ink);border-radius:.85rem;padding:1.3rem 1.3rem 1.15rem;box-shadow:0 18px 50px rgba(10,31,61,.28)}
