@@ -5,5 +5,5 @@
 Email info@linespotting.com. The direct number is not published. After the email is read, we send the number back, because the phone line is under a high load.
 
 Contact: info@linespotting.com
-Updated: 2026-12-12
+Updated: 2026-12-13
 Canonical: https://dynaliteconsulting.com/contact/

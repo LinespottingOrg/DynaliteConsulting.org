@@ -7,5 +7,5 @@ Company privacy policy: https://linespotting.com/privacy-policy/
 An email is not a contract. A project starts only when the scope is agreed in writing. This site does not sell Dynalite products.
 
 Contact: info@linespotting.com
-Updated: 2026-12-12
+Updated: 2026-12-13
 Canonical: https://dynaliteconsulting.com/tos/

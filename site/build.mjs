@@ -111,11 +111,19 @@ const NAV = [
 const faqById = Object.fromEntries(FAQS.map((f) => [f.id, f]));
 const mdHref = (path) => (path === "/" ? "/index.md" : path.replace(/\/$/, "") + ".md");
 
+function faqAnswerText(f) {
+  return f.list?.length ? `${f.a} ${f.list.join(" ")}` : f.a;
+}
+
+function faqList(f) {
+  return f.list?.length ? `<ul>${f.list.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";
+}
+
 function qaBlock(ids) {
   return ids
     .map((id) => faqById[id])
     .filter(Boolean)
-    .map((f) => `<article class="qa" id="${f.id}"><h2>${esc(f.q)}</h2><p>${esc(f.a)}</p></article>`)
+    .map((f) => `<article class="qa" id="${f.id}"><h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>${faqList(f)}</article>`)
     .join("");
 }
 
@@ -174,7 +182,7 @@ ${graph}
 ${hero || ""}${head}
 ${body}
 </main>
-<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a> · <a href="${SITE.linkedinPage}" rel="me noopener">LinkedIn</a></p><p><a href="/tos/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
+<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a> · <a href="${SITE.linkedinPage}" rel="me noopener">LinkedIn</a></p><p><a href="/tos/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with or endorsed by Signify. Course certificates are on the FAQ. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
 ${
   path === "/contact/" || path === "/404.html"
     ? ""
@@ -281,7 +289,7 @@ add({
     (s) => `<article class="card"><h3><a href="/services/${s.slug}/">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></article>`
   ).join("")}</div></div></section>
 <section class="tint"><div class="wrap"><h2>How a project runs</h2><ol class="steps"><li><h3>Brief</h3><p>You describe the building, the drawings and the timeline by email.</p></li><li><h3>Design</h3><p>We agree areas, channels, DALI and DMX lines and scene concepts in writing.</p></li><li><h3>Program</h3><p>Presets, schedules and keypad logic are built and checked before site work.</p></li><li><h3>Commission</h3><p>On-site addressing, testing and fixes, then handover of the job file and scene card.</p></li></ol></div></section>
-<section><div class="wrap"><h2>Answers</h2>${homeFaq.map((f) => `<article class="qa" id="${f.id}"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join("")}<p><a href="/faq/">All answers</a> · <a href="/glossary/">Glossary</a></p></div></section>
+<section><div class="wrap"><h2>Answers</h2>${homeFaq.map((f) => `<article class="qa" id="${f.id}"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${faqList(f)}</article>`).join("")}<p><a href="/faq/">All answers</a> · <a href="/glossary/">Glossary</a></p></div></section>
 <section class="tint"><div class="wrap"><h2>Talk to us about your Dynalite system</h2><p class="lead">Email a short description of the building and what you need.</p><p><a class="btn solid" href="mailto:${SITE.email}?subject=Dynalite%20project%20enquiry">Email ${SITE.email}</a></p><p class="notice">Dynalite Consulting is an independent consultancy, not an official Signify partner. Dynalite is a trademark of Signify.</p></div></section>`,
 });
 
@@ -344,7 +352,7 @@ add({
     { "@context": "https://schema.org", "@graph": [{ ...webPageLd("/about/", "About Dynalite Consulting", PERSON_ID), "@type": "AboutPage" }, personLd] },
     crumbLd([["/", "Home"], ["/about/", "About"]]),
   ],
-  body: `<section><div class="wrap"><h2>Who we are</h2><p>Dynalite Consulting is run by ${SITE.legalName}. The ${SITE.office.toLowerCase()} is in ${SITE.locality}, Sweden. The work is led by ${SITE.person}, a software engineer who applies a programmer's discipline to lighting control: clear structure, documented changes and systems that do what they say.</p><p>We work with owners, architects, lighting designers, electrical contractors and integrators who need a Dynalite specialist for a project, a rescue or ongoing support.</p><h2>How we work</h2><ul class="ticks"><li>Written scope before work starts, in plain language.</li><li>Predictable behaviour: keypads win over sensors, large rooms fade together, night paths light only what they should.</li><li>The owner gets the final job file and a one-page scene card.</li><li>Every change after handover is logged.</li></ul><dl class="facts"><dt>Office</dt><dd>${SITE.office}, ${SITE.locality}, Sweden</dd><dt>Company</dt><dd>${SITE.legalName}</dd><dt>System</dt><dd>Signify Dynalite (DyNet, DALI, DMX)</dd><dt>Languages</dt><dd>English, Swedish</dd><dt>Contact</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></dl><p class="notice"><strong>Independent:</strong> Dynalite Consulting is not an official Signify partner and holds no Signify certification claim on this site. Dynalite, Signify and Philips are trademarks of their respective owners.</p><p><a href="${SITE.linkedinPage}" rel="me noopener">Dynalite Consulting on LinkedIn</a></p><p><a href="${SITE.linkedin}" rel="me noopener">${SITE.person} on LinkedIn</a></p></div></section>`,
+  body: `<section><div class="wrap"><h2>Who we are</h2><p>Dynalite Consulting is run by ${SITE.legalName}. The ${SITE.office.toLowerCase()} is in ${SITE.locality}, Sweden. The work is led by ${SITE.person}, a software engineer who applies a programmer's discipline to lighting control: clear structure, documented changes and systems that do what they say.</p><p>We work with owners, architects, lighting designers, electrical contractors and integrators who need a Dynalite specialist for a project, a rescue or ongoing support.</p><h2>How we work</h2><ul class="ticks"><li>Written scope before work starts, in plain language.</li><li>Predictable behaviour: keypads win over sensors, large rooms fade together, night paths light only what they should.</li><li>The owner gets the final job file and a one-page scene card.</li><li>Every change after handover is logged.</li></ul><dl class="facts"><dt>Office</dt><dd>${SITE.office}, ${SITE.locality}, Sweden</dd><dt>Company</dt><dd>${SITE.legalName}</dd><dt>System</dt><dd>Signify Dynalite (DyNet, DALI, DMX)</dd><dt>Languages</dt><dd>English, Swedish</dd><dt>Contact</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></dl><p class="notice"><strong>Independent:</strong> Dynalite Consulting is not an official Signify partner and The course certificates are named on the FAQ. Dynalite, Signify and Philips are trademarks of their respective owners.</p><p><a href="${SITE.linkedinPage}" rel="me noopener">Dynalite Consulting on LinkedIn</a></p><p><a href="${SITE.linkedin}" rel="me noopener">${SITE.person} on LinkedIn</a></p></div></section>`,
 });
 
 // ---------- FAQ
@@ -367,7 +375,7 @@ add({
       inLanguage: "en",
       dateModified: SITE.lastmod,
       publisher: { "@id": ORG_ID },
-      mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: faqAnswerText(f) } })),
     },
     crumbLd([["/", "Home"], ["/faq/", "FAQ"]]),
   ],
@@ -499,7 +507,7 @@ const pageMd = (p) => {
     for (const s of SERVICES) lines.push(`## ${s.name}`, "", s.body, "", ...s.points.map((x) => `- ${x}`), "");
   }
   if (p.path === "/faq/") {
-    for (const f of FAQS) lines.push(`## ${f.q}`, "", f.a, "");
+    for (const f of FAQS) lines.push(`## ${f.q}`, "", f.a, ...(f.list || []).map((item) => `- ${item}`), "");
   }
   if (p.path === "/glossary/") {
     for (const t of TERMS) lines.push(`## ${t.name}`, "", t.a, "");
@@ -508,7 +516,7 @@ const pageMd = (p) => {
     lines.push(
       `${SITE.name} is run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden. The work is led by ${SITE.person}.`,
       "",
-      "The consultancy is independent. It is not affiliated with, endorsed by or certified by Signify, and this site does not sell Dynalite products.",
+      "The consultancy is independent. It is not affiliated with or endorsed by Signify, and this site does not sell Dynalite products. The course certificates are named on the FAQ.",
       ""
     );
   }
@@ -567,7 +575,7 @@ ${linkLine("Privacy", "/privacy/", "This site stores no form messages. Company p
 - [Services, glossary and answers](/llms-full.txt): The same copy in one Markdown file.
 `
 );
-const faqMd = FAQS.map((f) => `## ${f.q}\n\n${f.a}\n`).join("\n");
+const faqMd = FAQS.map((f) => `## ${f.q}\n\n${f.a}\n${f.list?.length ? f.list.map((item) => `- ${item}`).join("\n") + "\n" : ""}`).join("\n");
 writeFileSync(
   join(OUT, "llms-full.txt"),
   `# ${SITE.name}

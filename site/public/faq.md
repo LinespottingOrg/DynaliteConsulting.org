@@ -64,12 +64,27 @@ Yes. An electrical contractor can install the boards, drivers, keypads and cabli
 
 ## Is Dynalite Consulting an official Signify partner?
 
-No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with, endorsed by or certified by Signify. Dynalite, Signify and Philips are trademarks of their respective owners. This site does not sell Dynalite products.
+No. Dynalite Consulting is an independent consultancy run by LineSpotting AB. It is not affiliated with or endorsed by Signify, and it does not sell Dynalite products. Dynalite, Signify and Philips are trademarks of their respective owners. The course certificates are named on the FAQ.
+
+## Which Dynalite certificates are held?
+
+David Radszuweit was the first fully certified entity in Sweden. The certificates are in his name. They record completion of these Philips Dynalite and Signify courses. Where a certificate states a term, that term is two years from the issue date.
+- Lighting Controls Fundamentals, 25 October 2016, Philips Dynalite
+- EnvisionProject Level 1, 26 October 2016, Philips Dynalite
+- System Builder Level 1 - English, 26 October 2016, Signify
+- EnvisionProject Programmer, 27 October 2016, Philips Dynalite
+- System Builder Level 2 - English, 27 October 2016, Signify
+- Controls - Essentials, 9 December 2018, Signify
+- Systems - Essentials, 9 December 2018, Signify
+- Dynalite Product updates (Mar 15, 2018), completed 9 December 2018, Signify
+- Dynalite tuneable white control (Apr 13, 2018), completed 9 December 2018, Signify
+- Dynalite Product updates (Nov 28, 2018), completed 9 December 2018, Signify
+- System Design - English, 26 December 2020, Signify
 
 ## How do I start a project?
 
 Send an email to info@linespotting.com with the building, where it is, whether the work is new, an extension or a fault, the number of areas or DALI lines if you know them, drawings or a job file if you have them, and the timeline. We reply with questions or a proposed scope. The direct number is not published. After the email is read, we send the number back. The phone line is under a high load, so that reply is the filter.
 
 Contact: info@linespotting.com
-Updated: 2026-12-12
+Updated: 2026-12-13
 Canonical: https://dynaliteconsulting.com/faq/
