@@ -7,5 +7,5 @@ Dynalite Consulting is run by LineSpotting AB. Global Head Office, Stockholm, Sw
 The consultancy is independent. It is not affiliated with, endorsed by or certified by Signify, and this site does not sell Dynalite products.
 
 Contact: info@linespotting.com
-Updated: 2026-12-11
+Updated: 2026-12-12
 Canonical: https://dynaliteconsulting.com/about/

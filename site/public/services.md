@@ -57,5 +57,5 @@ When a keypad does nothing, a scene looks wrong or a DALI line misbehaves, we fi
 - Change log after every visit
 
 Contact: info@linespotting.com
-Updated: 2026-12-11
+Updated: 2026-12-12
 Canonical: https://dynaliteconsulting.com/services/

@@ -28,17 +28,18 @@ header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}
 nav a{color:#dbe7ff;text-decoration:none;padding:.35rem 0;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current=page]{color:#fff;border-bottom-color:#7aa7ff}
-.hero{background:linear-gradient(160deg,#0a1f3d 0%,#10346b 60%,#1d4ed8 140%);color:#fff;padding:4rem 0 4.5rem}
-.hero .wrap{display:grid;gap:2.5rem;grid-template-columns:1.15fr .85fr;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:.2rem 0 1rem;letter-spacing:-.015em}
-.hero p{color:#dbe7ff;max-width:38rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:4.6rem 0 5rem;background:#0a1f3d url("/hero-poster.jpg") center/cover no-repeat;min-height:28rem}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(10,31,61,.9) 0%,rgba(10,31,61,.72) 34%,rgba(10,31,61,.38) 62%,rgba(10,31,61,.22) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:.2rem 0 1rem;letter-spacing:-.015em;max-width:16ch}
+.hero p{color:#dbe7ff;max-width:36rem}
 .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:650;color:#9cc0ff;margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .btn{display:inline-block;background:#fff;color:var(--navy);padding:.75rem 1.3rem;border-radius:.5rem;font-weight:650;text-decoration:none;border:2px solid #fff}
 .btn:hover{background:var(--sky);color:var(--navy)}
 .btn.alt{background:transparent;color:#fff;border-color:#7aa7ff}.btn.alt:hover{background:rgba(255,255,255,.1);color:#fff}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}.btn.solid:hover{background:var(--navy);border-color:var(--navy);color:#fff}
-.hero figure{margin:0}.hero svg{width:100%;height:auto;display:block}
 main section{padding:3.25rem 0}
 main section.tint{background:var(--sky)}
 h1,h2,h3{line-height:1.2;color:var(--navy)}
@@ -74,8 +75,9 @@ footer.site{background:var(--navy);color:#c3d5f7;padding:2.2rem 0;font-size:.95r
 footer.site a{color:#e3edff}footer.site p{margin:.3rem 0;max-width:50rem}
 footer.site .cols{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
 dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;margin:1.2rem 0}dl.facts dt{font-weight:650;color:var(--navy)}dl.facts dd{margin:0}
-@media(max-width:52rem){.hero .wrap{grid-template-columns:1fr}.hero{padding:2.8rem 0 3rem}}
+@media(max-width:52rem){.hero{padding:2.8rem 0 3.2rem;min-height:0}.hero-shade{background:linear-gradient(180deg,rgba(10,31,61,.88) 0%,rgba(10,31,61,.62) 70%,rgba(10,31,61,.4) 100%)}}
 @media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s,color .15s,border-color .15s}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 .popup-back{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:1rem;background:rgba(10,31,61,.48)}
 .popup-back[hidden]{display:none !important}
 .popup{width:min(28rem,100%);background:#fff;color:var(--ink);border-radius:.85rem;padding:1.3rem 1.3rem 1.15rem;box-shadow:0 18px 50px rgba(10,31,61,.28)}
@@ -89,8 +91,6 @@ dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem;mar
 `.replace(/\n/g, "").trim();
 
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 6.5a6.2 6.2 0 0 0-3.6 11.2c.6.5 1 1.2 1 2v.8h5.2v-.8c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 16 6.5Z" fill="#fff"/><path d="M13.6 23h4.8M14.4 25.4h3.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-
-const HERO_SVG = `<svg viewBox="0 0 480 340" role="img" aria-labelledby="hero-t hero-d"><title id="hero-t">Dynalite lighting control network diagram</title><desc id="hero-d">A network line connects a gateway, keypads, sensors and DALI load controllers, each feeding lit rooms.</desc><rect x="1" y="1" width="478" height="338" rx="16" fill="#0d2a57" stroke="#3b6fd8" stroke-opacity=".5"/><g stroke="#7aa7ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M40 90h400"/><path d="M90 90v50M200 90v50M310 90v50M410 90v50"/><path d="M90 190v40M200 190v40M310 190v40M410 190v40"/></g><g fill="#fff"><rect x="62" y="140" width="56" height="50" rx="8" fill="#1d4ed8"/><rect x="172" y="140" width="56" height="50" rx="8" fill="#1d4ed8"/><rect x="282" y="140" width="56" height="50" rx="8" fill="#1d4ed8"/><rect x="382" y="140" width="56" height="50" rx="8" fill="#1d4ed8"/></g><g fill="#fff" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle" font-weight="600"><text x="90" y="170">DALI</text><text x="200" y="170">DALI</text><text x="310" y="170">DMX</text><text x="410" y="170">Keypad</text></g><g fill="#fde68a"><circle cx="90" cy="252" r="22" opacity=".95"/><circle cx="200" cy="252" r="22" opacity=".75"/><circle cx="310" cy="252" r="22" opacity=".55"/><circle cx="410" cy="252" r="22" opacity=".35"/></g><g><rect x="190" y="52" width="100" height="38" rx="8" fill="#fff"/><text x="240" y="76" fill="#0a1f3d" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="middle">DyNet</text></g><text x="240" y="312" fill="#c3d5f7" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">One network. Every room recalls its own scene.</text></svg>`;
 
 const NAV = [
   ["/", "Home"],
@@ -267,7 +267,7 @@ add({
   title: "Dynalite Consulting | Signify Dynalite programming",
   desc: "Independent Signify Dynalite consultant in Stockholm. System design, programming, DALI commissioning, integration, upgrades and support. Not a Signify partner.",
   jsonld: [{ "@context": "https://schema.org", "@graph": [orgLd, personLd, siteLd, webPageLd("/", "Dynalite Consulting", ORG_ID)] }],
-  hero: `<section class="hero"><div class="wrap"><div><p class="eyebrow">Signify Dynalite consultancy</p><h1>Lighting control that works the first time and the thousandth.</h1><p>Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. The scope is written first. The owner keeps the job file.</p><div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn alt" href="/services/">See services</a></div></div><figure>${HERO_SVG}</figure></div></section>`,
+  hero: `<section class="hero"><video class="hero-video" autoplay muted loop playsinline poster="/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="/hero.mp4" type="video/mp4"></video><div class="hero-shade" aria-hidden="true"></div><div class="wrap"><div><p class="eyebrow">Signify Dynalite consultancy</p><h1>Lighting control that works the first time and the thousandth.</h1><p>Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. When the sun moves from one room to the next, the lights trim so the level in each room stays where it was set. The scope is written first. The owner keeps the job file.</p><div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn alt" href="/services/">See services</a></div></div></div></section>`,
   body: `<section><div class="wrap"><h2>What we do</h2><p class="lead">One consultancy for the life of a Dynalite installation, from the first drawing to the next change.</p><div class="grid">${SERVICES.map(
     (s) => `<article class="card"><h3><a href="/services/${s.slug}/">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></article>`
   ).join("")}</div></div></section>
@@ -592,6 +592,11 @@ writeFileSync(
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000
 /*.png
+  Cache-Control: public, max-age=604800
+/hero.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+/hero-poster.jpg
   Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800

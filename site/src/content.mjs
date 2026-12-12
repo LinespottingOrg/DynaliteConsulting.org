@@ -4,7 +4,7 @@ export const SITE = {
   name: "Dynalite Consulting",
   legalName: "LineSpotting AB",
   email: "info@linespotting.com",
-  lastmod: "2026-12-11",
+  lastmod: "2026-12-12",
   office: "Global Head Office",
   locality: "Stockholm",
   country: "SE",

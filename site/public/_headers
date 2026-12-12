@@ -7,6 +7,11 @@
   Strict-Transport-Security: max-age=31536000
 /*.png
   Cache-Control: public, max-age=604800
+/hero.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+/hero-poster.jpg
+  Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
 /llms.txt

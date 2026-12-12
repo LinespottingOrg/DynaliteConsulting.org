@@ -18,5 +18,5 @@ Commissioning means configuring and testing the devices so every input leads to 
 Yes. An electrical contractor can install the boards, drivers, keypads and cabling. Programming, DALI addressing and scene design are a separate commissioning task. The written scope says where the installation ends and the programming begins.
 
 Contact: info@linespotting.com
-Updated: 2026-12-11
+Updated: 2026-12-12
 Canonical: https://dynaliteconsulting.com/services/commissioning/

@@ -11,5 +11,5 @@ Dynalite Consulting designs, programs, commissions and supports Signify Dynalite
 - [Upgrades, extensions and job recovery](https://dynaliteconsulting.com/services/upgrades/): Extend, modernise or take over an existing Dynalite system.
 - [Service, troubleshooting and remote support](https://dynaliteconsulting.com/services/support/): Fault finding, changes and ongoing support for installed systems.
 Contact: info@linespotting.com
-Updated: 2026-12-11
+Updated: 2026-12-12
 Canonical: https://dynaliteconsulting.com/
