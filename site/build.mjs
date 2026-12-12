@@ -36,6 +36,12 @@ nav a:hover,nav a[aria-current=page]{color:#fff;border-bottom-color:#7aa7ff}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:.2rem 0 1rem;letter-spacing:-.015em;max-width:16ch}
 .hero p{color:#dbe7ff;max-width:36rem}
+.demo-video{width:100%;height:auto;display:block;background:#0a1f3d;border-radius:.75rem;margin:1.1rem 0 1.4rem}
+.equip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:.4rem}
+.equip article{border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.1rem;background:#fff}
+.equip h3{font-size:1.05rem}
+.equip p,.equip li{color:var(--muted);font-size:.98rem}
+.equip ul{margin:.3rem 0 0;padding-left:1.1rem}
 .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:650;color:#9cc0ff;margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .btn{display:inline-block;background:#fff;color:var(--navy);padding:.75rem 1.3rem;border-radius:.5rem;font-weight:650;text-decoration:none;border:2px solid #fff}
@@ -269,7 +275,8 @@ add({
   desc: "Independent Signify Dynalite consultant in Stockholm. System design, programming, DALI commissioning, integration, upgrades and support. Not a Signify partner.",
   jsonld: [{ "@context": "https://schema.org", "@graph": [orgLd, personLd, siteLd, webPageLd("/", "Dynalite Consulting", ORG_ID)] }],
   hero: `<section class="hero"><video class="hero-video" autoplay muted loop playsinline poster="/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="/hero.mp4?v=20261212-24" type="video/mp4"></video><div class="hero-shade" aria-hidden="true"></div><div class="wrap"><div><p class="eyebrow">Signify Dynalite consultancy</p><h1>Lighting control that works the first time and the thousandth.</h1><p>Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. When the sun moves from one room to the next, the lights trim so the level in each room stays where it was set. The scope is written first. The owner keeps the job file.</p><div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn alt" href="/services/">See services</a></div></div></div></section>`,
-  body: `<section><div class="wrap"><h2>What we do</h2><p class="lead">One consultancy for the life of a Dynalite installation, from the first drawing to the next change.</p><div class="grid">${SERVICES.map(
+  body: `<section><div class="wrap"><p class="eyebrow">Example villa</p><h2>System Builder</h2><p class="lead">Exempelvilla Klippudden. The clip is the floor plan in System Builder, from the whole floor into the guest room. The board in Teknik is specified here. The saved job still holds the plan only.</p><video class="demo-video" autoplay muted loop playsinline controls poster="/demo-poster.jpg" aria-label="System Builder showing the Klippudden floor plan and zooming into the guest room"><source src="/demo.mp4?v=20261212-1" type="video/mp4"></video><div class="equip"><article><h3>Gateway and dimming</h3><p>PDDEG-S links Ethernet to DyNet and supplies 12 V at 300 mA. DDBC320-DALI is the dimmer controller: three DALI lines, and a 20 A, 240 V feed-through relay on each line for the driver supply. Rooms dim on DALI. DDBC1200 is the broadcast and 0-10 V alternative, twelve channels, 160 mA guaranteed per channel. This villa uses the DDBC320-DALI.</p></article><article><h3>Heater, dryer, washer</h3><p>DDRC420FR, on/off only. Four channels, 20 A at 240 V general use, motor rating 14.5 FLA at 240 V, inrush 500 A. One channel for bathroom floor heat, one for the tumble dryer, one for the washing machine, one spare. Each machine keeps its own program. The relay enables the circuit. A three-phase heater uses a contactor on this channel. These loads stay off the 10 A blind relay.</p></article><article><h3>Motion</h3><p>DUS360CS-D on DALI in the entry, hall and WC. PIR and a light cell, 360 degrees, about 5 m, 9 mA from the DALI line. Lights only. DUS804CS-UP on DyNet in the laundry and the garage. PIR plus ultrasonic, 80 mA at 12 V, because a person standing at a machine is a weak PIR target. Living room and bedrooms stay on keypads. A short motion timeout does not open the heater, dryer or washer.</p></article></div><p class="notice">Figures are from the current Signify specification sheets for PDDEG-S, DDBC320-DALI, DDBC1200, DDRC420FR, DUS360CS-D and DUS804CS-UP.</p></div></section>
+<section><div class="wrap"><h2>What we do</h2><p class="lead">One consultancy for the life of a Dynalite installation, from the first drawing to the next change.</p><div class="grid">${SERVICES.map(
     (s) => `<article class="card"><h3><a href="/services/${s.slug}/">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></article>`
   ).join("")}</div></div></section>
 <section class="tint"><div class="wrap"><h2>How a project runs</h2><ol class="steps"><li><h3>Brief</h3><p>You describe the building, the drawings and the timeline by email.</p></li><li><h3>Design</h3><p>We agree areas, channels, DALI and DMX lines and scene concepts in writing.</p></li><li><h3>Program</h3><p>Presets, schedules and keypad logic are built and checked before site work.</p></li><li><h3>Commission</h3><p>On-site addressing, testing and fixes, then handover of the job file and scene card.</p></li></ol></div></section>
@@ -476,6 +483,7 @@ const pageMd = (p) => {
   const lines = [`# ${p.h1 || p.title}`, "", `> ${p.desc}`, ""];
   if (p.path === "/") {
     lines.push("Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. The scope is written first. The owner keeps the job file.", "");
+    lines.push("Exempelvilla Klippudden is the System Builder example. Dimming is a DDBC320-DALI. Heater, tumble dryer and washing machine are on/off channels on a DDRC420FR. Motion is DUS360CS-D in the entry, hall and WC, and DUS804CS-UP in the laundry and garage. The gateway is a PDDEG-S.", "");
     lines.push(...SERVICES.map((s) => `- [${s.name}](${abs(`/services/${s.slug}/`)}): ${s.short}`));
   }
   const svc = SERVICES.find((s) => p.path === `/services/${s.slug}/`);
@@ -617,6 +625,11 @@ writeFileSync(
   Content-Type: video/mp4
   Cache-Control: public, max-age=604800
 /hero-poster.jpg
+  Cache-Control: public, max-age=604800
+/demo.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+/demo-poster.jpg
   Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
