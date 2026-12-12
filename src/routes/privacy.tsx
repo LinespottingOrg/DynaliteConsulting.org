@@ -21,7 +21,7 @@ function Privacy() {
         <h1>Privacy</h1>
         <p>
           The contact form checks what you typed and then opens a draft in your own email app, addressed to
-          davidrad@gmail.com. This site does not run a mailbox and does not store the message on a server.
+          info@linespotting.com. This site does not run a mailbox and does not store the message on a server.
           No telephone number is published. If a reply includes the direct number, that is only in the email.
         </p>
         <p>

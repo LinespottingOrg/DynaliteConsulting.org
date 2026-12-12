@@ -22,6 +22,7 @@ Philips Lighting acquired Dynalite in 2009. Philips Lighting N.V. became Signify
 - [FAQ](/faq.md): Direct answers on Dynalite, DALI, DyNet, scenes, commissioning and job files.
 - [Glossary](/glossary.md): One-sentence definitions of DyNet, DALI, preset, area, channel, job file and System Builder.
 - [Contact](/contact.md): How to start a project by email.
+- [Terms](/tos.md): An email is not a contract. Scope is agreed in writing.
 - [Privacy](/privacy.md): This site stores no form messages. Company policy is on linespotting.com.
 
 ## Full text

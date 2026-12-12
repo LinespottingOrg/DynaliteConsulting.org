@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteFrame } from "@/components/site-frame";
-import { villas } from "@/data/site";
+import { studioEmail, villas } from "@/data/site";
 
 const STORAGE_KEY = "dynalite-contact";
 
@@ -94,7 +94,7 @@ function Contact() {
       .join("\n");
 
     setSent(true);
-    window.location.href = `mailto:davidrad@gmail.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:${studioEmail}?subject=${encodeURIComponent(
       `Dynalite Consulting — ${entry.subject}`,
     )}&body=${encodeURIComponent(body)}`;
   }
@@ -106,7 +106,7 @@ function Contact() {
           <p className="kicker">Contact</p>
           <h1>The note is ready</h1>
           <p>
-            Your email app should be open with the message to davidrad@gmail.com. If it did not open, use that
+            Your email app should be open with the message to {studioEmail}. If it did not open, use that
             address and mention {subjectLabel.toLowerCase()}
             {houseLabel ? ` and a house like ${houseLabel}` : ""}.
           </p>
@@ -216,7 +216,7 @@ function Contact() {
           <button type="submit">Send message</button>
         </form>
         <p className="fine">
-          Or write directly: <a href="mailto:davidrad@gmail.com">davidrad@gmail.com</a>
+          Or write directly: <a href={`mailto:${studioEmail}`}>{studioEmail}</a>
           {" · "}
           <a href="https://www.linkedin.com/in/catalyser/">LinkedIn</a>
           . No telephone number is published.

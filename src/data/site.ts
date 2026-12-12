@@ -6,6 +6,13 @@ export type AreaBox = {
   name: string;
 };
 
+export type Scene = {
+  id: string;
+  name: string;
+  line: string;
+  levels: Record<string, number>;
+};
+
 export type Villa = {
   slug: string;
   name: string;
@@ -18,7 +25,10 @@ export type Villa = {
   facts: { label: string; value: string }[];
   paragraphs: string[];
   areas: AreaBox[];
+  scenes: Scene[];
 };
+
+export const studioEmail = "info@linespotting.com";
 
 export const villas: Villa[] = [
   {
@@ -53,6 +63,32 @@ export const villas: Villa[] = [
       { x: 16, y: 246, w: 250, h: 70, name: "Pool" },
       { x: 280, y: 286, w: 280, h: 48, name: "Landscape" },
     ],
+    scenes: [
+      {
+        id: "arrival",
+        name: "Arrival",
+        line: "The drive and the hall come up over twelve seconds. The living room stays quieter than the glass.",
+        levels: { Arrival: 70, Living: 22, Dining: 8, Kitchen: 12 },
+      },
+      {
+        id: "evening",
+        name: "Evening",
+        line: "Picture light and the floor wash hold the room. The ceiling stays below the glass.",
+        levels: { Arrival: 18, Living: 42, Dining: 36, Kitchen: 22, "Main suite": 16, Guest: 10, Study: 28 },
+      },
+      {
+        id: "night",
+        name: "Night path",
+        line: "One keypad at the bed: the suite, the stair, and the gravel to the water. The rest stays off.",
+        levels: { Arrival: 12, "Main suite": 8, Pool: 0, Landscape: 0, Living: 0, Dining: 0, Kitchen: 0, Guest: 0, Study: 0 },
+      },
+      {
+        id: "late",
+        name: "Late swim",
+        line: "After eleven the pool holds a low level on its own clock. The façade does not come back on.",
+        levels: { Pool: 18, Landscape: 0, Arrival: 0, Living: 0 },
+      },
+    ],
   },
   {
     slug: "cove-house",
@@ -84,6 +120,32 @@ export const villas: Villa[] = [
       { x: 384, y: 180, w: 180, h: 100, name: "Kitchen" },
       { x: 16, y: 296, w: 548, h: 40, name: "Staff entry" },
     ],
+    scenes: [
+      {
+        id: "day",
+        name: "Day",
+        line: "Each pavilion is awake on its own. The court stays open and quiet.",
+        levels: { Sleeping: 20, Court: 15, Living: 28, Dining: 12, Gallery: 18, Kitchen: 24, "Staff entry": 10 },
+      },
+      {
+        id: "evening",
+        name: "Evening",
+        line: "The court join brings dining, the gallery and the court to one level when the table is outside.",
+        levels: { Sleeping: 12, Court: 40, Living: 36, Dining: 40, Gallery: 40, Kitchen: 18, "Staff entry": 8 },
+      },
+      {
+        id: "night",
+        name: "Night",
+        line: "Sleeping keeps a low path. Staff entry never recalls a guest scene.",
+        levels: { Sleeping: 8, Court: 0, Living: 0, Dining: 0, Gallery: 0, Kitchen: 0, "Staff entry": 6 },
+      },
+      {
+        id: "off",
+        name: "Off",
+        line: "The fourth button. Guest areas go dark. Nothing else is implied.",
+        levels: { Sleeping: 0, Court: 0, Living: 0, Dining: 0, Gallery: 0, Kitchen: 0, "Staff entry": 0 },
+      },
+    ],
   },
   {
     slug: "terrace-house",
@@ -111,6 +173,32 @@ export const villas: Villa[] = [
       { x: 110, y: 98, w: 360, h: 78, name: "Living" },
       { x: 70, y: 188, w: 440, h: 70, name: "Garden" },
       { x: 30, y: 270, w: 520, h: 56, name: "Path to the beach" },
+    ],
+    scenes: [
+      {
+        id: "upper",
+        name: "Upper terrace",
+        line: "The top level on its own. The beach stays dark.",
+        levels: { "Upper terrace": 45, Living: 8, Garden: 0, "Path to the beach": 0 },
+      },
+      {
+        id: "dinner",
+        name: "Dinner",
+        line: "Living and garden together. The path to the beach is left out.",
+        levels: { "Upper terrace": 12, Living: 40, Garden: 34, "Path to the beach": 0 },
+      },
+      {
+        id: "night",
+        name: "Night path",
+        line: "Step lights only, and they time out. A sensor does not override this once it is set.",
+        levels: { "Upper terrace": 0, Living: 0, Garden: 0, "Path to the beach": 14 },
+      },
+      {
+        id: "off",
+        name: "All off",
+        line: "Every layer off. The keypad still wins over a sensor.",
+        levels: { "Upper terrace": 0, Living: 0, Garden: 0, "Path to the beach": 0 },
+      },
     ],
   },
 ];

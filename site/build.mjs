@@ -1,10 +1,12 @@
 // Static site generator. No dependencies. Usage: node build.mjs  -> writes ./public
 import { mkdirSync, writeFileSync, copyFileSync, existsSync, rmSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { SITE, SERVICES, FAQS, TERMS, SERVICE_FAQ } from "./src/content.mjs";
 
-const OUT = new URL("./public/", import.meta.url).pathname;
-const ASSETS = new URL("./assets/", import.meta.url).pathname;
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const OUT = join(ROOT, "public");
+const ASSETS = join(ROOT, "assets");
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
@@ -167,7 +169,7 @@ ${graph}
 ${hero || ""}${head}
 ${body}
 </main>
-<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a></p><p><a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
+<footer class="site"><div class="wrap"><div class="cols"><div><p><strong>${SITE.name}</strong>, an independent Signify Dynalite consultancy run by ${SITE.legalName}. ${SITE.office}, ${SITE.locality}, Sweden.</p><p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p></div><div><p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> · <a href="/contact/">Contact</a></p><p><a href="/tos/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></div><p class="notice" style="border-color:#3b5a96;color:#c3d5f7">Dynalite, Signify and Philips are trademarks of their respective owners. ${SITE.name} is an independent consultancy and is not affiliated with, endorsed by or certified by Signify. The direct number is not listed. It is sent back by email after you write, because the phone line is under a high load.</p><p>Updated ${SITE.lastmod}. &copy; 2026 ${SITE.legalName}</p></div></footer>
 ${
   path === "/contact/" || path === "/404.html"
     ? ""
@@ -397,6 +399,18 @@ add({
   body: `<section><div class="wrap">${TERMS.map((t) => `<article class="qa" id="${t.id}"><h2>${esc(t.name)}</h2><p>${esc(t.a)}</p></article>`).join("")}<p><a href="/faq/">Longer answers</a></p></div></section>`,
 });
 
+// ---------- Terms
+add({
+  path: "/tos/",
+  title: "Terms | Dynalite Consulting",
+  desc: "Terms for using the Dynalite Consulting site. An enquiry by email is not a contract. The consultancy does not sell Dynalite products.",
+  h1: "Terms",
+  lead: "How this site may be used, and what an email does not yet agree.",
+  crumbs: [[null, "Terms"]],
+  jsonld: [{ "@context": "https://schema.org", ...webPageLd("/tos/", "Terms") }, crumbLd([["/", "Home"], ["/tos/", "Terms"]])],
+  body: `<section><div class="wrap"><p>Dynalite Consulting is an independent consultancy run by ${SITE.legalName}. Dynalite, Signify and Philips are trademarks of their respective owners. This site is not published by them, does not claim a partner status, and does not sell their products.</p><p>The pages describe services and how a Dynalite project is usually run. They are not a quotation and they are not an offer that you can accept by using the site.</p><p>Writing to <a href="mailto:${SITE.email}">${SITE.email}</a> starts a conversation. It does not form a contract. A project starts only when the scope is agreed in writing.</p><p>The company privacy policy is <a href="https://linespotting.com/privacy-policy/">linespotting.com/privacy-policy</a>.</p></div></section>`,
+});
+
 // ---------- Privacy
 add({
   path: "/privacy/",
@@ -496,8 +510,14 @@ const pageMd = (p) => {
       ""
     );
   }
-  if (p.path === "/privacy/") {
+  if (p.path === "/privacy/" || p.path === "/tos/") {
     lines.push(`Company privacy policy: https://linespotting.com/privacy-policy/`, "");
+  }
+  if (p.path === "/tos/") {
+    lines.push(
+      "An email is not a contract. A project starts only when the scope is agreed in writing. This site does not sell Dynalite products.",
+      ""
+    );
   }
   lines.push(`Contact: ${SITE.email}`, `Updated: ${SITE.lastmod}`, `Canonical: ${abs(p.path)}`, "");
   return lines.join("\n");
@@ -532,6 +552,7 @@ ${linkLine("About", "/about/", "Who runs the consultancy.")}
 ${linkLine("FAQ", "/faq/", "Direct answers on Dynalite, DALI, DyNet, scenes, commissioning and job files.")}
 ${linkLine("Glossary", "/glossary/", "One-sentence definitions of DyNet, DALI, preset, area, channel, job file and System Builder.")}
 ${linkLine("Contact", "/contact/", "How to start a project by email.")}
+${linkLine("Terms", "/tos/", "An email is not a contract. Scope is agreed in writing.")}
 ${linkLine("Privacy", "/privacy/", "This site stores no form messages. Company policy is on linespotting.com.")}
 
 ## Full text

@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { ContactPopup } from "@/components/contact-popup";
+import { studioEmail } from "@/data/site";
 
 const links = [
   { to: "/villas", label: "Houses" },
@@ -65,7 +66,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           David Radszuweit ·{" "}
           <a href="https://www.linkedin.com/in/catalyser/">LinkedIn</a>
           {" · "}
-          <a href="mailto:davidrad@gmail.com">davidrad@gmail.com</a>
+          <a href={`mailto:${studioEmail}`}>{studioEmail}</a>
           . The direct number is sent by email after you write. It is not listed here.
         </p>
       </footer>

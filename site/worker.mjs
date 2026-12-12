@@ -8,6 +8,10 @@ export default {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/privacypolicy") {
+      return Response.redirect("https://linespotting.com/privacy-policy/", 301);
+    }
     return env.ASSETS.fetch(request);
   },
 };

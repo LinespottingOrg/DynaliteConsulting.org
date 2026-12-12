@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AreaPlan } from "@/components/area-plan";
+import { SceneCard } from "@/components/scene-card";
 import { SiteFrame } from "@/components/site-frame";
 import { getVilla } from "@/data/site";
 
@@ -73,13 +73,7 @@ function VillaPage() {
           <figcaption>Part of the same study. Light first, then the button.</figcaption>
         </figure>
       </div>
-      <figure>
-        <AreaPlan areas={villa.areas} label={`${villa.name} lighting area plan`} />
-        <figcaption>
-          Area plan for the programme. Boxes are control areas, not a measured survey. Dimensions are not
-          implied.
-        </figcaption>
-      </figure>
+      <SceneCard villa={villa} />
       <p className="section">
         <Link to="/villas">All three houses</Link>
       </p>
