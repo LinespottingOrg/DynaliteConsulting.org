@@ -9,6 +9,7 @@ export const SITE = {
   locality: "Stockholm",
   country: "SE",
   linkedin: "https://www.linkedin.com/in/catalyser/",
+  linkedinPage: "https://www.linkedin.com/company/dynaliteconsulting/",
   person: "David Radszuweit",
 };
 
