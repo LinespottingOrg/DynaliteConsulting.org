@@ -4,7 +4,7 @@
 
 Dynalite Consulting designs, programs, commissions and supports Signify Dynalite systems for villas, hotels, offices and larger buildings. We started installing Philips Dynalite in 2010. We are fully certified. David Radszuweit was the first fully certified entity in Sweden. The scope is written first. The owner keeps the job file.
 
-Exempelvilla Klippudden is the System Builder example. Dimming is a DDBC320-DALI. Heater, tumble dryer and washing machine are on/off channels on a DDRC420FR. Motion is DUS360CS-D in the entry, hall and WC, and DUS804CS-UP in the laundry and garage. The gateway is a PDDEG-S.
+Exempelvilla Klippudden is the System Builder example. The homepage clip shows the saved job: eight devices on the floor plan, then the areas. Dimming is a DDBC320-DALI. Heater, tumble dryer and washing machine are on/off channels on a DDRC420FR. Motion is DUS360CS-D in the entry, hall and WC, and DUS804CS-UP in the laundry and garage. The gateway is a PDDEG-S.
 
 - [Dynalite system design and scoping](https://dynaliteconsulting.com/services/design/): Area, channel and network planning before anything is installed.
 - [Dynalite programming and scene design](https://dynaliteconsulting.com/services/programming/): Presets, schedules, keypads and logic that make a building feel finished.
